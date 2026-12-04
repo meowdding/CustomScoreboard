@@ -12,7 +12,7 @@ import kotlin.io.path.readText
 object ConfigTransfer {
 
     fun transfer() {
-        val shConfig = shLegacyConfig() ?: shConfig() ?: return
+        val shConfig = shLegacyConfig() ?: shConfig() ?: error("Failed to parse either of the config files")
         shConfig.let { CustomScoreboardMod.config.transfer(it) }
     }
 
