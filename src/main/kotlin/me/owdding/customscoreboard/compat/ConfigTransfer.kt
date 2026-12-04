@@ -16,18 +16,18 @@ object ConfigTransfer {
         shConfig.let { CustomScoreboardMod.config.transfer(it) }
     }
 
-    private fun shLegacyConfig(): JsonObject? {
+    private fun shLegacyConfig(): JsonObject? = runCatching {
         val file = McClient.config.resolve("skyhanni/legacy-custom-scoreboard.json")
         if (!file.exists()) return null
         val content = file.readText()
-        return content.readJson() as? JsonObject
-    }
+        content.readJson() as? JsonObject
+    }.getOrNull()
 
-    private fun shConfig(): JsonObject? {
+    private fun shConfig(): JsonObject? = runCatching {
         val file = McClient.config.resolve("skyhanni/config.json")
         if (!file.exists()) return null
         val content = file.readText()
-        return content.readJson<JsonObject>().getPath("gui.customScoreboard") as? JsonObject
-    }
+        content.readJson<JsonObject>().getPath("gui.customScoreboard") as? JsonObject
+    }.getOrNull()
 
 }
