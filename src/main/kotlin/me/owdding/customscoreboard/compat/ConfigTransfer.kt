@@ -12,15 +12,22 @@ import kotlin.io.path.readText
 object ConfigTransfer {
 
     fun transfer() {
-        val shConfig = shConfig() ?: return
-        (shConfig.getPath("gui.customScoreboard") as? JsonObject)?.let { CustomScoreboardMod.config.transfer(it) }
+        val shConfig = shLegacyConfig() ?: shConfig() ?: error("Failed to parse either of the config files")
+        shConfig.let { CustomScoreboardMod.config.transfer(it) }
     }
 
-    fun shConfig(): JsonObject? {
+    private fun shLegacyConfig(): JsonObject? = runCatching {
+        val file = McClient.config.resolve("skyhanni/legacy-custom-scoreboard.json")
+        if (!file.exists()) return null
+        val content = file.readText()
+        content.readJson() as? JsonObject
+    }.getOrNull()
+
+    private fun shConfig(): JsonObject? = runCatching {
         val file = McClient.config.resolve("skyhanni/config.json")
         if (!file.exists()) return null
         val content = file.readText()
-        return content.readJson()
-    }
+        content.readJson<JsonObject>().getPath("gui.customScoreboard") as? JsonObject
+    }.getOrNull()
 
 }
