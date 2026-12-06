@@ -18,7 +18,9 @@ Using /customscoreboard, or /cs for short, you can open the config and start cus
 
 Features annotated with a ❇️ are new additions compared to the SkyHanni version.
 
-<details>
+Not everything is mentioned here, just the more important features.
+
+<details open>
 <summary>Main Config</summary>
 
 - ❇️ Hiding when Chat/F3/Tab is open.
@@ -26,7 +28,7 @@ Features annotated with a ❇️ are new additions compared to the SkyHanni vers
 
 </details>
 
-<details>
+<details open>
 <summary>Appearance Config</summary>
 
 - All Basic SkyBlock Lines.
@@ -55,7 +57,7 @@ Features annotated with a ❇️ are new additions compared to the SkyHanni vers
 
 </details>
 
-<details>
+<details open>
 <summary>Background Config</summary>
 
 - Background Color
@@ -68,7 +70,7 @@ Features annotated with a ❇️ are new additions compared to the SkyHanni vers
 
 </details>
 
-<details>
+<details open>
 <summary>Lines Config</summary>
 
 - Date Formatting and Lobby Code
@@ -87,7 +89,7 @@ Features annotated with a ❇️ are new additions compared to the SkyHanni vers
 
 </details>
 
-<details>
+<details open>
 <summary>Mod Compatibility</summary>
 
 - ❇️ Custom Lines in [Scoreboard Overhaul](https://modrinth.com/mod/scoreboard-overhaul)
