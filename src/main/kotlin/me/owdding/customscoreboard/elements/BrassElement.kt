@@ -12,13 +12,13 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 
 @ScoreboardElement
-object CopperElement : NumberTrackingElement(TextColor.RED) {
+object BrassElement : NumberTrackingElement(TextColor.RED) {
 
     override fun getDisplay(): Any {
         checkDifference(CurrencyAPI.copper)
         val line = Text.join(CurrencyAPI.copper.format(), temporaryChangeDisplay)
 
-        return CustomScoreboardRenderer.formatNumberDisplayDisplay(CustomPrefix.COPPER, line, numberColor).withActions {
+        return CustomScoreboardRenderer.formatNumberDisplayDisplay(CustomPrefix.BRASS, line, numberColor).withActions {
             hover(Text.of("Click to teleport to your barn.", TextColor.GRAY))
             command = "/tptoplot barn"
         }
@@ -27,6 +27,6 @@ object CopperElement : NumberTrackingElement(TextColor.RED) {
     override fun showIsland() = SkyBlockIsland.inAnyIsland(SkyBlockIsland.GARDEN)
     override fun isLineActive() = CurrencyAPI.copper > 0
 
-    override val configLine = "Copper"
-    override val id = "COPPER"
+    override val configLine = "Brass"
+    override val id = "BRASS"
 }
