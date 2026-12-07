@@ -13,7 +13,7 @@ import me.owdding.customscoreboard.config.category.BackgroundConfig
 import me.owdding.customscoreboard.config.category.CustomizationConfig
 import me.owdding.customscoreboard.config.category.LinesConfig
 import me.owdding.customscoreboard.config.category.ModCompatibilityConfig
-import me.owdding.customscoreboard.elements.CopperElement
+import me.owdding.customscoreboard.elements.BrassElement
 import me.owdding.customscoreboard.elements.KernelsElement
 import me.owdding.customscoreboard.elements.MayorElement
 import me.owdding.customscoreboard.elements.SowdustElement
@@ -70,15 +70,12 @@ object Config : ConfigKt("customscoreboard/config") {
 
             lines.add("line_modification", lines)
 
-            json
-        },
-        4 to UnaryOperator { json ->
             val items = json.getAsJsonArray("appearance").toMutableList()
-            val copperIndex = items.indexOfFirst { it.asString == CopperElement.id }
+            val brassIndex = items.indexOfFirst { it.asString == BrassElement.id }
             val newElement = JsonPrimitive(SowdustElement.id)
 
-            if (copperIndex != -1) {
-                items.add(copperIndex + 1, newElement)
+            if (brassIndex != -1) {
+                items.add(brassIndex + 1, newElement)
             } else {
                 items.add(newElement)
             }
@@ -181,6 +178,33 @@ object Config : ConfigKt("customscoreboard/config") {
                 val color = get("color").asInt
                 addProperty("color", ARGB.color(ARGB.alphaFloat(color).pow(2), color))
             }
+            json
+        },
+        11 to UnaryOperator { json ->
+            json.getAsJsonObject("customization")?.let { customPage ->
+                customPage.getAsJsonArray("copperPrefix").toMutableList().let { oldPrefix ->
+                    val newArray = JsonArray()
+                    oldPrefix.forEach { item ->
+                        newArray.add(item.asString.replace("Copper", "Brass"))
+                    }
+                    customPage.add("copperPrefix", newArray)
+                }
+                customPage.getAsJsonArray("appearance").toMutableList().let {
+                    val newArray = JsonArray()
+                    it.forEach { item ->
+                        if (item.asString == "COPPER") newArray.add(BrassElement.id) else newArray.add(item)
+                    }
+                    customPage.add("appearance", newArray)
+                }
+                customPage.getAsJsonArray("chunkedStats").toMutableList().let {
+                    val newArray = JsonArray()
+                    it.forEach { item ->
+                        if (item.asString == "COPPER") newArray.add(BrassElement.id) else newArray.add(item)
+                    }
+                    customPage.add("chunkedStats", newArray)
+                }
+            }
+
             json
         },
     )
