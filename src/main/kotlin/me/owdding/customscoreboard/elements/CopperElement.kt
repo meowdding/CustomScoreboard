@@ -32,6 +32,6 @@ object CopperElement : NumberTrackingElement(TextColor.RED) {
     override val configLine = "Copper"
     override val id = "COPPER"
 
-    private val copperRegex by RemoteStrings.resolve().regex("Copper: [\\d,]+.*")
+    private val copperRegex by RemoteStrings.resolve().regex("(?:Copper|Brass): [\\d,]+.*")
     override val regexes = setOf(copperRegex)
 }
