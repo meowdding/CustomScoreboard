@@ -26,9 +26,21 @@ object RiftEvent : Event() {
     private val cluesRegex by remote.componentRegex("Clues: \\d+/\\d+")
     private val barryProtestRegex by remote.componentRegex("First Up|Find and talk with Barry")
     private val protestorsHandledRegex by remote.componentRegex("Protestors handled: \\d+/\\d+")
+    private val timeSlicedRegex by remote.componentRegex("TIME SLICED!")
+    private val bigDamageRegex by remote.componentRegex("\\s*Big damage in: [\\w\\s]+")
+
     private val riftDimensionRegex by remote.componentRegex(" Rift Dimension")
 
-    private val lineRegexes = setOf(effigiesRegex, hotdogContestRegex, aveikxRegex, cluesRegex, barryProtestRegex, protestorsHandledRegex)
+    private val lineRegexes = setOf(
+        effigiesRegex,
+        hotdogContestRegex,
+        aveikxRegex,
+        cluesRegex,
+        barryProtestRegex,
+        protestorsHandledRegex,
+        timeSlicedRegex,
+        bigDamageRegex,
+    )
     override val regexes = lineRegexes + riftDimensionRegex
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
