@@ -46,6 +46,7 @@ import me.owdding.customscoreboard.elements.SoulflowElement
 import me.owdding.customscoreboard.elements.SowdustElement
 import me.owdding.customscoreboard.elements.TimeElement
 import me.owdding.customscoreboard.elements.TitleElement
+import me.owdding.customscoreboard.elements.UnknownLineElement
 import me.owdding.customscoreboard.generated.ScoreboardEventEntry
 import me.owdding.customscoreboard.utils.Utils.convertLegacyToPlaceholder
 import me.owdding.customscoreboard.utils.Utils.observable
@@ -71,7 +72,7 @@ object CustomizationConfig : CategoryKt("customization") {
         MotesElement, BankElement, BitsElement, CopperElement, SowdustElement, KernelsElement,
         GemsElement, HeatElement, ColdElement, NorthStarsElement, SoulflowElement,
         SeparatorElement, ObjectiveElement, SlayerElement, QuiverElement, EventsElement,
-        PowderElement, MayorElement, PartyElement, PetElement, FooterElement,
+        PowderElement, MayorElement, PartyElement, PetElement, FooterElement, UnknownLineElement,
     ).map { it.id }
 
     init {
@@ -93,6 +94,7 @@ object CustomizationConfig : CategoryKt("customization") {
                         "LOCATION" -> AreaElement.id
                         "POWER" -> ElementMaxwellPower.id
                         "TUNING" -> MaxwellTuningsElement.id
+                        "EXTRA" -> UnknownLineElement.id
                         else if string.startsWith("EMPTY_LINE") -> SeparatorElement.id
                         else -> string
                     }
