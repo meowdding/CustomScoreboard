@@ -4,7 +4,7 @@ import me.owdding.customscoreboard.config.category.CustomizationConfig
 import me.owdding.customscoreboard.elements.BankElement
 import me.owdding.customscoreboard.elements.BitsElement
 import me.owdding.customscoreboard.elements.ColdElement
-import me.owdding.customscoreboard.elements.CopperElement
+import me.owdding.customscoreboard.elements.BrassElement
 import me.owdding.customscoreboard.elements.Element
 import me.owdding.customscoreboard.elements.GemsElement
 import me.owdding.customscoreboard.elements.HeatElement
@@ -26,7 +26,7 @@ enum class ChunkedStat(val display: () -> Component, val element: Element) {
     MOTES({ Text.of(RiftAPI.motes.format(), TextColor.LIGHT_PURPLE) }, MotesElement),
     BANK({ BankElement.line().withColor(TextColor.GOLD) }, BankElement),
     BITS({ BitsElement.line().withColor(TextColor.AQUA) }, BitsElement),
-    COPPER({ Text.of(CurrencyAPI.copper.format(), TextColor.RED) }, CopperElement),
+    BRASS({ Text.of(CurrencyAPI.copper.format(), TextColor.RED) }, BrassElement),
     SOWDUST({ Text.of(CurrencyAPI.sowdust.format(), TextColor.DARK_GREEN) }, SowdustElement),
     GEMS({ Text.of(GemsElement.format(CurrencyAPI.gems), TextColor.GREEN) }, GemsElement),
     HEAT(

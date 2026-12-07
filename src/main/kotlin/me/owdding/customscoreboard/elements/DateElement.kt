@@ -79,7 +79,7 @@ object DateElement : Element() {
             append("Gain ")
             append("5% ", TextColor.GREEN)
             append("more ")
-            append("Copper ", TextColor.RED)
+            append("Brass ", TextColor.RED)
             append("from ")
             append("Garden Visitors", TextColor.GREEN)
             append(".")

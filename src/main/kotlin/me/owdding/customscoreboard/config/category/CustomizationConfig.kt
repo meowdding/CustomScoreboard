@@ -17,7 +17,7 @@ import me.owdding.customscoreboard.elements.BankElement
 import me.owdding.customscoreboard.elements.BitsElement
 import me.owdding.customscoreboard.elements.ColdElement
 import me.owdding.customscoreboard.elements.CookieBuffElement
-import me.owdding.customscoreboard.elements.CopperElement
+import me.owdding.customscoreboard.elements.BrassElement
 import me.owdding.customscoreboard.elements.DateElement
 import me.owdding.customscoreboard.elements.ElementMaxwellPower
 import me.owdding.customscoreboard.elements.EventsElement
@@ -69,7 +69,7 @@ object CustomizationConfig : CategoryKt("customization") {
     private val default = listOf(
         TitleElement, LobbyElement, SeparatorElement, DateElement, TimeElement,
         IslandElement, AreaElement, ProfileElement, SeparatorElement, PurseElement,
-        MotesElement, BankElement, BitsElement, CopperElement, SowdustElement, KernelsElement,
+        MotesElement, BankElement, BitsElement, BrassElement, SowdustElement, KernelsElement,
         GemsElement, HeatElement, ColdElement, NorthStarsElement, SoulflowElement,
         SeparatorElement, ObjectiveElement, SlayerElement, QuiverElement, EventsElement,
         PowderElement, MayorElement, PartyElement, PetElement, FooterElement, UnknownLineElement,
@@ -100,9 +100,9 @@ object CustomizationConfig : CategoryKt("customization") {
                     }
                 }.toMutableList()
 
-                val copperIndex = list.indexOf(CopperElement.id)
-                if (copperIndex != -1 && !list.contains(KernelsElement.id)) {
-                    list.add(copperIndex + 1, KernelsElement.id)
+                val brassIndex = list.indexOf(BrassElement.id)
+                if (brassIndex != -1 && !list.contains(KernelsElement.id)) {
+                    list.add(brassIndex + 1, KernelsElement.id)
                 }
 
                 list
@@ -277,7 +277,7 @@ object CustomizationConfig : CategoryKt("customization") {
                 appearance = listOf(
                     TitleElement, LobbyElement, SeparatorElement, DateElement, TimeElement,
                     AreaElement, SeparatorElement, PurseElement, MotesElement, BitsElement,
-                    CopperElement, SowdustElement, KernelsElement, HeatElement, ColdElement,
+                    BrassElement, SowdustElement, KernelsElement, HeatElement, ColdElement,
                     NorthStarsElement, SeparatorElement, ObjectiveElement, SlayerElement,
                     EventsElement, FooterElement,
                 )
@@ -308,7 +308,7 @@ object CustomizationConfig : CategoryKt("customization") {
     val bankPrefix by prefix(CustomPrefix.BANK)
     val motesPrefix by prefix(CustomPrefix.MOTES)
     val bitsPrefix by prefix(CustomPrefix.BITS)
-    val copperPrefix by prefix(CustomPrefix.COPPER)
+    val brassPrefix by prefix(CustomPrefix.BRASS)
     val sowdustPrefix by prefix(CustomPrefix.SOWDUST)
     val kernelsPrefix by prefix(CustomPrefix.KERNELS)
     val heatPrefix by prefix(CustomPrefix.HEAT)
@@ -331,7 +331,7 @@ enum class CustomPrefix(val default: String, private val _prefix: () -> Componen
     BANK("Bank:", CustomizationConfig::bankPrefix),
     MOTES("Motes:", CustomizationConfig::motesPrefix),
     BITS("Bits:", CustomizationConfig::bitsPrefix),
-    COPPER("Copper:", CustomizationConfig::copperPrefix),
+    BRASS("Brass:", CustomizationConfig::brassPrefix),
     SOWDUST("Sowdust:", CustomizationConfig::sowdustPrefix),
     KERNELS("Kernels:", CustomizationConfig::kernelsPrefix),
     HEAT("Heat:", CustomizationConfig::heatPrefix),
@@ -345,7 +345,7 @@ enum class CustomPrefix(val default: String, private val _prefix: () -> Componen
     MAXWELL_POWER("Power:", CustomizationConfig::maxwellPowerPrefix),
     MAXWELL_TUNING("Tunings:", CustomizationConfig::maxwellTuningPrefix),
     PLAYER_COUNT("Players:", CustomizationConfig::playerCountPrefix),
-    FLIGHT_DURATION("Flight Duration: ", CustomizationConfig::flightDurationPrefix),
+    FLIGHT_DURATION("Flight Duration:", CustomizationConfig::flightDurationPrefix),
     ;
 
     val prefix get() = _prefix()
