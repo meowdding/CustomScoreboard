@@ -122,7 +122,7 @@ object CustomScoreboardRenderer : Overlay {
 
     @Subscription(event = [TickEvent::class])
     private fun onTick() {
-        tryUpdate(Config.updateEveryTick)
+        tryUpdate(Config.updateEveryTick || shouldForceUpdatesEveryTick())
     }
 
     @Subscription(event = [ScoreboardUpdateEvent::class])
@@ -340,6 +340,8 @@ object CustomScoreboardRenderer : Overlay {
         override fun toString() = config
     }
 
+    private fun shouldForceUpdatesEveryTick(): Boolean =
+        !LocationAPI.isOnSkyBlock && Config.outsideSkyBlock
     private fun isEnabled() = (LocationAPI.isOnSkyBlock || Config.outsideSkyBlock) && Config.enabled
     fun shouldUseCustomLines() = Config.customLines && LocationAPI.isOnSkyBlock
     private fun hideHypixelScoreboard() = isEnabled() && Config.hideHypixelScoreboard
