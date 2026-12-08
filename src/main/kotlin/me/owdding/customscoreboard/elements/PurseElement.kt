@@ -35,6 +35,6 @@ object PurseElement : NumberTrackingElement(TextColor.GOLD) {
     override val configLine = "Purse"
     override val id = "PURSE"
 
-    private val purseRegex by RemoteStrings.resolve().regex("Purse: [\\d,.]+.*")
+    private val purseRegex by RemoteStrings.resolve().regex("(?:Purse|Piggy): [\\d,.]+.*")
     override val regexes = setOf(purseRegex)
 }
