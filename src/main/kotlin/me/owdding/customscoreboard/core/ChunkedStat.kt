@@ -26,7 +26,7 @@ enum class ChunkedStat(val display: () -> Component, val element: Element) {
     MOTES({ Text.of(RiftAPI.motes.format(), TextColor.LIGHT_PURPLE) }, MotesElement),
     BANK({ BankElement.line().withColor(TextColor.GOLD) }, BankElement),
     BITS({ BitsElement.line().withColor(TextColor.AQUA) }, BitsElement),
-    BRASS({ Text.of(CurrencyAPI.copper.format(), TextColor.RED) }, BrassElement),
+    BRASS({ Text.of(CurrencyAPI.brass.format(), TextColor.RED) }, BrassElement),
     SOWDUST({ Text.of(CurrencyAPI.sowdust.format(), TextColor.DARK_GREEN) }, SowdustElement),
     GEMS({ Text.of(GemsElement.format(CurrencyAPI.gems), TextColor.GREEN) }, GemsElement),
     HEAT(

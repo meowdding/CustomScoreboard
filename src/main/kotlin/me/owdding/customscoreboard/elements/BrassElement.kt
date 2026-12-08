@@ -17,8 +17,8 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 object BrassElement : NumberTrackingElement(TextColor.RED) {
 
     override fun getDisplay(): Any {
-        checkDifference(CurrencyAPI.copper)
-        val line = Text.join(CurrencyAPI.copper.format(), temporaryChangeDisplay)
+        checkDifference(CurrencyAPI.brass)
+        val line = Text.join(CurrencyAPI.brass.format(), temporaryChangeDisplay)
 
         return CustomScoreboardRenderer.formatNumberDisplayDisplay(CustomPrefix.BRASS, line, numberColor).withActions {
             hover(Text.of("Click to teleport to your barn.", TextColor.GRAY))
@@ -27,11 +27,11 @@ object BrassElement : NumberTrackingElement(TextColor.RED) {
     }
 
     override fun showIsland() = SkyBlockIsland.inAnyIsland(SkyBlockIsland.GARDEN)
-    override fun isLineActive() = CurrencyAPI.copper > 0
+    override fun isLineActive() = CurrencyAPI.brass > 0
 
     override val configLine = "Brass"
     override val id = "BRASS"
 
-    private val copperRegex by RemoteStrings.resolve().regex("(?:Copper|Brass): [\\d,]+.*")
-    override val regexes = setOf(copperRegex)
+    private val brassRegex by RemoteStrings.resolve().regex("(?:Copper|Brass): [\\d,]+.*")
+    override val regexes = setOf(brassRegex)
 }
