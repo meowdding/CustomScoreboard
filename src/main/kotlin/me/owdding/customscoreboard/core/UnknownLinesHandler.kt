@@ -137,20 +137,24 @@ object UnknownLinesHandler {
         }
 
         if (Config.unknownLinesWarning) {
-            Text.of("Found unknown line ") {
-                color = TextColor.RED
-                clipboard = data
-                hover = Text.of("Click to copy the Line.", TextColor.GREEN)
+            if (CustomScoreboardMod.isModUpdated) {
+                Text.of("Found unknown line ") {
+                    color = TextColor.RED
+                    clipboard = data
+                    hover = Text.of("Click to copy the Line.", TextColor.GREEN)
 
-                append(line.stripped, TextColor.GREEN)
-                append(".")
-                append(" Report this on the Discord.") {
-                    color = TextColor.BLUE
-                    url = CustomScoreboardMod.DISCORD
-                    hover = Text.of("Click to join the Discord.", TextColor.BLUE)
-                }
+                    append(line.stripped, TextColor.GREEN)
+                    append(".")
+                    append(" Report this on the Discord.") {
+                        color = TextColor.BLUE
+                        url = CustomScoreboardMod.DISCORD
+                        hover = Text.of("Click to join the Discord.", TextColor.BLUE)
+                    }
 
-            }.sendWithPrefix()
+                }.sendWithPrefix()
+            } else {
+                Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN).sendWithPrefix()
+            }
         }
         CustomScoreboardMod.warn("Found unknown line:\n$data")
     }

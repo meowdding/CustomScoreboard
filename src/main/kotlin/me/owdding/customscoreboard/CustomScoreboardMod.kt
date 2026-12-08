@@ -56,6 +56,9 @@ object CustomScoreboardMod : MeowddingMod("customscoreboard"), ResourceManagerRe
     private val allScoreboardElements = mutableListOf<Element>()
     val allPossibleScoreboardElements get() = allScoreboardElements + TabWidgetHelper.tablistLineCache
 
+    var isModUpdated: Boolean = true
+        private set
+
     override fun onInitializeClient() {
         this.config = Config.register(configurator)
         ResourcefulConfigUI.registerElementRenderer(CUSTOM_DRAGGABLE_RENDERER, ::CustomDraggableList)
@@ -66,6 +69,7 @@ object CustomScoreboardMod : MeowddingMod("customscoreboard"), ResourceManagerRe
         McClient.registerClientReloadListener(id("reload"), this)
 
         MeowddingUpdateChecker("fpb5uaJt", SELF) { link, current, new ->
+            isModUpdated = false
             if (!Config.updateNotification) return@MeowddingUpdateChecker
 
             fun MutableComponent.withLink() = this.apply {
