@@ -188,7 +188,7 @@ object Config : ConfigKt("customscoreboard/config") {
                     oldPrefix.forEach { item ->
                         newArray.add(item.asString.replace("Copper", "Brass"))
                     }
-                    customPage.add("copperPrefix", newArray)
+                    customPage.add("brassPrefix", newArray)
                 }
                 customPage.getAsJsonArray("appearance").toMutableList().let {
                     val newArray = JsonArray()

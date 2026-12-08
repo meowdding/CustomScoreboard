@@ -95,6 +95,7 @@ object CustomizationConfig : CategoryKt("customization") {
                         "POWER" -> ElementMaxwellPower.id
                         "TUNING" -> MaxwellTuningsElement.id
                         "EXTRA" -> UnknownLineElement.id
+                        "COPPER" -> BrassElement.id
                         else if string.startsWith("EMPTY_LINE") -> SeparatorElement.id
                         else -> string
                     }
