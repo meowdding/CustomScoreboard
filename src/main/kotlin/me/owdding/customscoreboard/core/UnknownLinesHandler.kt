@@ -48,6 +48,7 @@ object UnknownLinesHandler {
     }
 
     private data class UnknownLine(
+        val stripped: String,
         val component: Component,
         val island: SkyBlockIsland?,
         val area: SkyBlockArea?,
@@ -73,7 +74,7 @@ object UnknownLinesHandler {
         val surrounding: Pair<String?, String?>? = if (index == -1) null // if we cant find it, we just don't show surrounding
         else scoreboard.getOrNull(index - 1) to scoreboard.getOrNull(index + 1)
 
-        val unknownLine = UnknownLine(component, LocationAPI.island, LocationAPI.area, surrounding)
+        val unknownLine = UnknownLine(component.stripped, component, LocationAPI.island, LocationAPI.area, surrounding)
         foundUnknownLines[normalizedString] = unknownLine
         warn(unknownLine)
     }
@@ -227,6 +228,6 @@ object UnknownLinesHandler {
                 Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN).sendWithPrefix()
             }
         }
-        CustomScoreboardMod.warn("Found unknown line: ${line.component.stripped}")
+        CustomScoreboardMod.warn("Found unknown line: $line")
     }
 }
