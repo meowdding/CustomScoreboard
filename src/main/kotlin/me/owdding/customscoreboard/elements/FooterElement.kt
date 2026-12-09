@@ -28,7 +28,7 @@ object FooterElement : Element() {
     override val group = ElementGroup.FOOTER
 
     private val footerRegex by RemoteStrings.resolve().regex("(?:www|alpha)\\.hypixel\\.net")
-    override val regexes = setOf(footerRegex)
+    override fun getRegexes() = setOf(footerRegex)
 
     private fun footer() = (if (LocationAPI.onAlpha) alphaFooterText else footerText).map { it align footerAlignment }
 }

@@ -26,7 +26,7 @@ object ForagingEvent : Event() {
     val contestRegex by remote.componentRegex("(?:Agatha|Miria)'s Contest.*")
     private val capturedMobsRegex by remote.componentRegex("Captured Mobs: [\\d,.]+")
 
-    override val regexes = setOf(whisperRegex, hotfRegex, capturedMobsRegex)
+    override fun getRegexes() = setOf(whisperRegex, hotfRegex, capturedMobsRegex)
 
     private val formattedLines = mutableListOf<Component>()
 

@@ -30,5 +30,5 @@ object MotesElement : NumberTrackingElement(TextColor.PINK) {
     override val id = "MOTES"
 
     private val motesRegex by RemoteStrings.resolve().regex("Motes: [\\d,.]+.*")
-    override val regexes = setOf(motesRegex)
+    override fun getRegexes() = setOf(motesRegex)
 }

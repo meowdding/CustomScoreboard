@@ -30,11 +30,11 @@ object CarnivalEvent : Event() {
     private val accuracyRegex by remote.componentRegex("Accuracy: [\\d.,]+%")
     private val killsRegex by remote.componentRegex("Kills: \\d+")
 
-    override val regexes =
+    override fun getRegexes() =
         setOf(timeRegex, tokensRegex, taskRegex, timeLeftRegex, fruitsRegex, scoreRegex, catchStreakRegex, accuracyRegex, killsRegex)
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        formattedLines.replaceWithMatches(event.newComponents, regexes)
+        formattedLines.replaceWithMatches(event.newComponents, getRegexes())
     }
 }

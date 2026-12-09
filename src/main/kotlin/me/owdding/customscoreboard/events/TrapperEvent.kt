@@ -24,7 +24,7 @@ object TrapperEvent : Event() {
     private val peltsRegex by remote.componentRegex("Pelts: [\\d,.]+.*")
     val mobLocationRegex by remote.componentRegex("Tracker Mob Location:")
 
-    override val regexes = setOf(peltsRegex,)
+    override fun getRegexes() = setOf(peltsRegex,)
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWith {

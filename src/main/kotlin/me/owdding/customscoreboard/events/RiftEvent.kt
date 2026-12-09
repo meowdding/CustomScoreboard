@@ -41,7 +41,8 @@ object RiftEvent : Event() {
         timeSlicedRegex,
         bigDamageRegex,
     )
-    override val regexes = lineRegexes + riftDimensionRegex
+
+    override fun getRegexes() = lineRegexes + riftDimensionRegex
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWithMatches(event.newComponents, lineRegexes)

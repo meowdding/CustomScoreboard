@@ -39,7 +39,6 @@ import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
-import tech.thatgravyboat.skyblockapi.impl.commands.RepoReloadCommand
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import tech.thatgravyboat.skyblockapi.utils.extentions.isInPast
 import tech.thatgravyboat.skyblockapi.utils.regex.component.ComponentRegex
@@ -208,8 +207,8 @@ object CustomScoreboardRenderer : Overlay {
         currentIslandElements = CustomizationConfig.appearance.filter { it.showIsland() }
         currentIslandEvents = CustomizationConfig.events.filter { it.event.showIsland() }
         activeRegexes = buildList {
-            addAll(CustomScoreboardMod.allPossibleScoreboardElements.filter { it.showIsland() }.flatMap { it.regexes })
-            addAll(ScoreboardEventEntry.entries.filter { it.event.showIsland() }.flatMap { it.event.regexes })
+            addAll(CustomScoreboardMod.allPossibleScoreboardElements.filter { it.showIsland() }.flatMap { it.getRegexes() })
+            addAll(ScoreboardEventEntry.entries.filter { it.event.showIsland() }.flatMap { it.event.getRegexes() })
             addAll(UnknownLinesHandler.brokenLinesRegexes)
         }.map {
             when(it) {
