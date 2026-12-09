@@ -80,7 +80,7 @@ object UnknownLinesHandler {
 
 
     val brokenLinesRegexes by RemoteStrings.resolve().regexes()
-    private val allUnknownLines = mutableMapOf<String, Component>()
+    private val currentUnknownLines = mutableMapOf<String, Component>()
     private var lastScoreboard = emptyList<Component>()
 
     @Subscription
@@ -136,16 +136,16 @@ object UnknownLinesHandler {
             DarkAuctionEvent.currentItemRegex.regex(),
         )
 
-        allUnknownLines.removeIf { it.key in event.removed }
+        currentUnknownLines.removeIf { it.key in event.removed }
         if (unknownLines.isEmpty()) return
 
         unknownLines.forEach { (key, value) ->
             addUnknownLine(key, value)
-            allUnknownLines[key] = value
+            currentUnknownLines[key] = value
         }
     }
 
-    val unknownLines: Collection<Component> get() = allUnknownLines.values
+    val unknownLines: Collection<Component> get() = currentUnknownLines.values
 
     private fun removeSidebarSection(
         unknownLines: MutableMap<String, Component>,
