@@ -41,6 +41,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.url
+import kotlin.reflect.KType
 
 @Module
 object CustomScoreboardMod : MeowddingMod("customscoreboard"), ResourceManagerReloadListener {
@@ -126,6 +127,7 @@ object CustomScoreboardMod : MeowddingMod("customscoreboard"), ResourceManagerRe
         }
     }
 
+    override fun <T : Any> getCodec(type: KType): Codec<T> = CustomScoreboardCodecs.getCodec(type).unsafeCast()
     override fun <T : Any> getCodec(clazz: Class<T>): Codec<T> = CustomScoreboardCodecs.getCodec(clazz).unsafeCast()
 
     override fun onResourceManagerReload(resourceManager: ResourceManager) {
