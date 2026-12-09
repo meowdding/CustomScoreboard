@@ -33,7 +33,7 @@ object SlayerElement : Element() {
 
     private val slayerLocations = mapOf(
         SlayerType.REVENANT_HORROR to LocationData(
-            areas = setOf(SkyBlockAreas.GRAVEYARD, SkyBlockArea("Crypts")),
+            areas = setOf(SkyBlockAreas.GRAVEYARD, SkyBlockAreas.CRYPTS),
         ),
         SlayerType.TARANTULA_BROODFATHER to LocationData(
             areas = setOf(SkyBlockAreas.BURNING_DESERT),
@@ -41,13 +41,13 @@ object SlayerElement : Element() {
             islandBasedAABBs = mapOf(SkyBlockIsland.CRIMSON_ISLE to setOf(AABB(-540.0, 80.0, -646.0, -445.0, 110.0, -895.0))),
         ),
         SlayerType.SVEN_PACKMASTER to LocationData(
-            areas = setOf(SkyBlockAreas.RUINS, SkyBlockAreas.SPIRIT_CAVE, SkyBlockAreas.SOUL_CAVE, SkyBlockAreas.HOWLING_CAVE),
+            areas = setOf(SkyBlockAreas.RUINS, SkyBlockAreas.SPIRIT_CAVE, SkyBlockAreas.SOUL_CAVE, SkyBlockAreas.HOWLING_CAVE, SkyBlockArea("Restless Cave")),
         ),
         SlayerType.VOIDGLOOM_SERAPH to LocationData(
             islands = setOf(SkyBlockIsland.THE_END),
         ),
         SlayerType.INFERNO_DEMONLORD to LocationData(
-            areas = setOf(SkyBlockAreas.SMOLDERING_TOMB, SkyBlockAreas.THE_WASTELAND, SkyBlockArea("Stronghold")),
+            areas = setOf(SkyBlockAreas.SMOLDERING_TOMB, SkyBlockAreas.THE_WASTELAND, SkyBlockAreas.STRONGHOLD),
         ),
         SlayerType.RIFTSTALKER_BLOODFIEND to LocationData(
             areas = setOf(SkyBlockAreas.STILLGORE_CHATEAU, SkyBlockAreas.PHOTON_PATHWAY, SkyBlockAreas.OUBLIETTE, SkyBlockAreas.FAIRYLOSOPHER_TOWER),
