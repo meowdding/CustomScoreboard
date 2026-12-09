@@ -17,6 +17,7 @@ object MaxwellTuningsElement : Element() {
         if (tunings.isEmpty()) {
             return Text.of {
                 append(prefix)
+                append(" ")
                 append("None!", TextColor.RED)
             }
         }
