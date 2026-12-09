@@ -21,7 +21,7 @@ object QueueEvent : Event() {
     private val tierRegex by remote.componentRegex("Tier: .*")
     private val positionRegex by remote.componentRegex("Position: #\\d+ Since: .*")
 
-    override val regexes = setOf(titleRegex, tierRegex, positionRegex)
+    override val regexes by repoBound { setOf(titleRegex, tierRegex, positionRegex) }
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {

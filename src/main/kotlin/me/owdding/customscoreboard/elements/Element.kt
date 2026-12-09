@@ -5,6 +5,8 @@ import me.owdding.customscoreboard.config.category.LinesConfig
 import me.owdding.customscoreboard.core.ActionBuilder
 import me.owdding.customscoreboard.core.ScoreboardLine
 import me.owdding.customscoreboard.core.ScoreboardLine.Companion.getElementsFromAny
+import me.owdding.customscoreboard.utils.repoBoundLazy
+import me.owdding.lib.utils.CachedValue
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.hypixel.ServerChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.info.ScoreboardUpdateEvent
@@ -38,7 +40,9 @@ abstract class Element : BaseElement {
      */
     open fun shouldIndent(): Boolean = false
 
-    open val regexes = emptySet<Any>()
+    open val regexes get() = emptySet<Any>()
+    // added here so elements don't need to import it
+    protected fun <T> repoBound(supplier: () -> T): CachedValue<T> = repoBoundLazy(supplier)
 
     abstract val configLine: String
     override fun toString() = configLine

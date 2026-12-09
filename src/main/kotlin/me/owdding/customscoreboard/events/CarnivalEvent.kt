@@ -30,8 +30,7 @@ object CarnivalEvent : Event() {
     private val accuracyRegex by remote.componentRegex("Accuracy: [\\d.,]+%")
     private val killsRegex by remote.componentRegex("Kills: \\d+")
 
-    override val regexes =
-        setOf(timeRegex, tokensRegex, taskRegex, timeLeftRegex, fruitsRegex, scoreRegex, catchStreakRegex, accuracyRegex, killsRegex)
+    override val regexes by repoBound { setOf(timeRegex, tokensRegex, taskRegex, timeLeftRegex, fruitsRegex, scoreRegex, catchStreakRegex, accuracyRegex, killsRegex) }
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {

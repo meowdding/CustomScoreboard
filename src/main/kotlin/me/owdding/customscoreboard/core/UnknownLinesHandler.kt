@@ -8,6 +8,7 @@ import me.owdding.customscoreboard.events.DarkAuctionEvent
 import me.owdding.customscoreboard.events.ForagingEvent
 import me.owdding.customscoreboard.events.JacobsContestEvent
 import me.owdding.customscoreboard.events.TrapperEvent
+import me.owdding.customscoreboard.utils.RegisterCustomScoreboardCommandEvent
 import me.owdding.customscoreboard.utils.RemoteStrings
 import me.owdding.customscoreboard.utils.Utils.nextAfter
 import me.owdding.customscoreboard.utils.Utils.sendWithPrefix
@@ -20,26 +21,67 @@ import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.info.ScoreboardUpdateEvent
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
-import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
-import tech.thatgravyboat.skyblockapi.utils.extentions.since
+import tech.thatgravyboat.skyblockapi.api.location.SkyBlockArea
+import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
+import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.utils.json.Json.toJson
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
-import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.clipboard
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
+import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.onClick
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.url
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.Instant
 
 @Module
 object UnknownLinesHandler {
 
-    val brokenLinesRegexes by RemoteStrings.resolve().regexes()
+    private val digitsRegex = "\\d[\\d,.:/]*".toRegex()
 
-    private val allUnknownLines = mutableMapOf<String, Pair<Component, Instant>>()
+    // we replace all digits and timers with '§', to make it so they all match exactly and don't get spammed
+    private fun normalizeDigits(string: String): String = string.replace(digitsRegex, "§")
+
+    private fun normalize(string: String): String {
+        // TODO: maybe add more things to this apart from normalizing digits?
+        return normalizeDigits(string)
+    }
+
+    private data class UnknownLine(
+        val stripped: String,
+        val component: Component,
+        val island: SkyBlockIsland?,
+        val area: SkyBlockArea?,
+        val surrounding: Pair<String?, String?>?,
+    )
+    private const val MAX_SIZE = 100
+
+    private val foundUnknownLines: MutableMap<String, UnknownLine> = object : LinkedHashMap<String, UnknownLine>() {
+        override fun removeEldestEntry(eldest: Map.Entry<String, UnknownLine>): Boolean {
+            return size > MAX_SIZE
+        }
+    }
+
+    private fun addUnknownLine(string: String, component: Component) {
+        val unknownStrippedLines = foundUnknownLines.keys
+
+        val normalizedString = normalize(string)
+        if (normalizedString in unknownStrippedLines) return
+
+        val scoreboard = McClient.scoreboard.map { it.stripped }
+        val index = scoreboard.indexOf(string)
+
+        val surrounding: Pair<String?, String?>? = if (index == -1) null // if we cant find it, we just don't show surrounding
+        else scoreboard.getOrNull(index - 1) to scoreboard.getOrNull(index + 1)
+
+        val unknownLine = UnknownLine(component.stripped, component, LocationAPI.island, LocationAPI.area, surrounding)
+        foundUnknownLines[normalizedString] = unknownLine
+        warn(unknownLine)
+    }
+
+
+    val brokenLinesRegexes by RemoteStrings.resolve().regexes()
+    private val currentUnknownLines = mutableMapOf<String, Component>()
     private var lastScoreboard = emptyList<Component>()
 
     @Subscription
@@ -95,18 +137,16 @@ object UnknownLinesHandler {
             DarkAuctionEvent.currentItemRegex.regex(),
         )
 
-        allUnknownLines.removeIf { (key, value) -> key !in unknownLines && value.second.since() >= 5.seconds } // line was removed from scoreboard
+        currentUnknownLines.removeIf { it.key in event.removed }
         if (unknownLines.isEmpty()) return
 
         unknownLines.forEach { (key, value) ->
-            if (!allUnknownLines.containsKey(key)) {
-                warn(value)
-            }
-            allUnknownLines[key] = value to currentInstant()
+            addUnknownLine(key, value)
+            currentUnknownLines[key] = value
         }
     }
 
-    val unknownLines: List<Component> get() = allUnknownLines.map { (_, value) -> value.first }
+    val unknownLines: Collection<Component> get() = currentUnknownLines.values
 
     private fun removeSidebarSection(
         unknownLines: MutableMap<String, Component>,
@@ -124,26 +164,60 @@ object UnknownLinesHandler {
         }
     }
 
-    private fun warn(line: Component) {
-        val data = buildString {
-            appendLine("Line: ${line.stripped}")
-            appendLine("Json: ${line.toJson(ComponentSerialization.CODEC)}")
-            appendLine("Island: ${LocationAPI.island}")
-            appendLine("Area: ${LocationAPI.area}")
-            appendLine("Scoreboard:")
-            lastScoreboard.forEach {
-                appendLine(" - ${it.toJson(ComponentSerialization.CODEC)}")
-            }
+    private fun copyUnknownToClipboard() {
+        if (foundUnknownLines.isEmpty()) {
+            Text.of("No unknown lines found!").sendWithPrefix()
+            return
         }
+        McClient.clipboard = buildString {
+            appendLine("```")
+            foundUnknownLines.values
+                .groupBy { it.island }
+                .forEach { (island, lines) ->
+                    appendLine("-- Island: $island --")
+                    lines.forEach { line ->
+                        appendLine("-".repeat(5))
+                        appendLine("Line: \"${line.component.stripped}\"")
+                        appendLine("Json: ${line.component.toJson(ComponentSerialization.CODEC)}")
+                        appendLine("Area: ${line.area?.name}")
+                        if (line.surrounding != null) {
+                            appendLine("Surrounding: [")
+                            appendLine("    ${line.surrounding.first?.let { "\"$it\"" }},")
+                            appendLine("    \"${line.component.stripped}\",")
+                            appendLine("    ${line.surrounding.second?.let { "\"$it\"" }},")
+                            appendLine("]")
+                        }
+                    }
+                    appendLine("-".repeat(5))
+                    appendLine()
+                }
+            appendLine("```")
+        }
+        Text.of("Copied all unknown lines to clipboard!").sendWithPrefix()
+    }
 
+    @Subscription
+    private fun onCommand(event: RegisterCustomScoreboardCommandEvent) {
+        event.registerWithCallback("unknown_lines") {
+            copyUnknownToClipboard()
+        }
+    }
+
+    private fun warn(line: UnknownLine) {
         if (Config.unknownLinesWarning) {
-            if (CustomScoreboardMod.isModUpdated) {
-                Text.of("Found unknown line ") {
+            if (!CustomScoreboardMod.isModUpdated) {
+                Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN).sendWithPrefix()
+            } else {
+                Text.of("Found unknown line: ") {
                     color = TextColor.RED
-                    clipboard = data
-                    hover = Text.of("Click to copy the Line.", TextColor.GREEN)
+                    onClick {
+                        copyUnknownToClipboard()
+                    }
+                    hover = Text.of("Click to copy all found unknown lines.", TextColor.GREEN)
 
-                    append(line.stripped, TextColor.GREEN)
+                    append("'")
+                    append(line.component.stripped, TextColor.GREEN)
+                    append("'")
                     append(".")
                     append(" Report this on the Discord.") {
                         color = TextColor.BLUE
@@ -152,10 +226,8 @@ object UnknownLinesHandler {
                     }
 
                 }.sendWithPrefix()
-            } else {
-                Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN).sendWithPrefix()
             }
         }
-        CustomScoreboardMod.warn("Found unknown line:\n$data")
+        CustomScoreboardMod.warn("Found unknown line: $line")
     }
 }

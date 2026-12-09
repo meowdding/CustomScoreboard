@@ -2,10 +2,8 @@ package me.owdding.customscoreboard.events
 
 import me.owdding.customscoreboard.AutoElement
 import me.owdding.customscoreboard.config.category.LinesConfig
-import me.owdding.customscoreboard.core.ScoreboardLine.Companion.align
 import me.owdding.customscoreboard.utils.RemoteStrings
 import me.owdding.customscoreboard.utils.Utils.replaceWith
-import me.owdding.lib.displays.Alignment
 import me.owdding.lib.utils.strings.StringGroup.Companion.resolve
 import tech.thatgravyboat.skyblockapi.api.events.info.ScoreboardUpdateEvent
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
@@ -42,12 +40,15 @@ object MiningEvent : Event() {
     private val mineshaftFortunateFreezingRegex by remote.componentRegex("Event Bonus: \\+\\d+.")
     private val fossilDustRegex by remote.componentRegex("Fossil Dust: [\\d.,]+.*")
 
-    private val patterns = setOf(
-        eventRegex, eventZoneRegex, raffleUselessRegex, raffleTicketsRegex, rafflePoolRegex, donUseless,
-        donRemaining, donYourMithril, nearbyPlayers, goblinUseless, goblinRemaining, goblinYourKills, mineshaftNotStartedRegex,
-        mineshaftFortunateFreezingRegex, fossilDustRegex
-    )
-    override val regexes = patterns + powderRegex
+    private val patterns by repoBound {
+        setOf(
+            eventRegex, eventZoneRegex, raffleUselessRegex, raffleTicketsRegex, rafflePoolRegex, donUseless,
+            donRemaining, donYourMithril, nearbyPlayers, goblinUseless, goblinRemaining, goblinYourKills, mineshaftNotStartedRegex,
+            mineshaftFortunateFreezingRegex, fossilDustRegex
+        )
+    }
+
+    override val regexes by repoBound { patterns + powderRegex }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWith {

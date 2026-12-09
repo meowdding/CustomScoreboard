@@ -33,5 +33,5 @@ object BrassElement : NumberTrackingElement(TextColor.RED) {
     override val id = "BRASS"
 
     private val brassRegex by RemoteStrings.resolve().regex("(?:Copper|Brass): [\\d,]+.*")
-    override val regexes = setOf(brassRegex)
+    override val regexes by repoBound { setOf(brassRegex) }
 }

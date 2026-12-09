@@ -16,7 +16,7 @@ object AnniversaryEvent : Event() {
     private var formattedLine: Component? = null
 
     private val anniversaryRegex by RemoteStrings.resolve().componentRegex("\\d+th Anniversary [\\d:]+")
-    override val regexes = setOf(anniversaryRegex)
+    override val regexes by repoBound { setOf(anniversaryRegex) }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLine = event.newComponents.find(anniversaryRegex::matches)

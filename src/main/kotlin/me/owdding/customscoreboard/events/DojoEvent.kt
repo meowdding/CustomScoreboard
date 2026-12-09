@@ -29,7 +29,7 @@ object DojoEvent : Event() {
     private val pointsRegex by remote.componentRegex("Points: -?[\\w.]+.*")
     private val timeRegex by remote.componentRegex("Time: [\\w.]+.*")
 
-    override val regexes = setOf(challengeRegex, difficultyRegex, pointsRegex, timeRegex)
+    override val regexes by repoBound { setOf(challengeRegex, difficultyRegex, pointsRegex, timeRegex) }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWithMatches(event.newComponents, regexes)

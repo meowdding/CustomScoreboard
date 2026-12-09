@@ -23,7 +23,7 @@ object DamageEvent : Event() {
     private val hpRegex by remote.componentRegex("(?:Protector|Dragon) HP: [\\d,.]* .")
     private val damageRegex by remote.componentRegex("Your Damage: [\\d,.]+")
 
-    override val regexes = setOf(hpRegex, damageRegex)
+    override val regexes by repoBound { setOf(hpRegex, damageRegex) }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWithMatches(event.newComponents, regexes)

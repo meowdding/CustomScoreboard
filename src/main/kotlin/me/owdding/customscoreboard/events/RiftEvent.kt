@@ -31,17 +31,20 @@ object RiftEvent : Event() {
 
     private val riftDimensionRegex by remote.componentRegex(" Rift Dimension")
 
-    private val lineRegexes = setOf(
-        effigiesRegex,
-        hotdogContestRegex,
-        aveikxRegex,
-        cluesRegex,
-        barryProtestRegex,
-        protestorsHandledRegex,
-        timeSlicedRegex,
-        bigDamageRegex,
-    )
-    override val regexes = lineRegexes + riftDimensionRegex
+    private val lineRegexes by repoBound {
+        setOf(
+            effigiesRegex,
+            hotdogContestRegex,
+            aveikxRegex,
+            cluesRegex,
+            barryProtestRegex,
+            protestorsHandledRegex,
+            timeSlicedRegex,
+            bigDamageRegex,
+        )
+    }
+
+    override val regexes get() = lineRegexes + riftDimensionRegex
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWithMatches(event.newComponents, lineRegexes)

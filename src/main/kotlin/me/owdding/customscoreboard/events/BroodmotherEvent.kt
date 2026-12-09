@@ -25,10 +25,10 @@ object BroodmotherEvent : Event() {
     private var stateString: Component? = null
 
     private val broodmotherRegex by RemoteStrings.resolve().componentRegex(" Broodmother: (?<state>.*)")
-    override val regexes = setOf(broodmotherRegex)
+    override val regexes by repoBound { setOf(broodmotherRegex) }
 
-    @Subscription
     @OnlyWidget(TabWidget.AREA)
+    @Subscription
     private fun onTabWidgetUpdate(event: TabWidgetChangeEvent) {
         event.newComponents.find(broodmotherRegex::matches)?.let {
             stateString = it.trim()

@@ -43,5 +43,5 @@ object BitsElement : NumberTrackingElement(TextColor.AQUA) {
     override val id = "BITS"
 
     private val bitsRegex by RemoteStrings.resolve().regex("Bits: [\\d,.]+.*")
-    override val regexes = setOf(bitsRegex)
+    override val regexes by repoBound { setOf(bitsRegex) }
 }

@@ -28,5 +28,5 @@ object HeatElement : Element() {
     override val id = "HEAT"
 
     private val heatRegex by RemoteStrings.resolve().regex("Heat: (?:\\d+♨|IMMUNE)")
-    override val regexes = setOf(heatRegex)
+    override val regexes by repoBound { setOf(heatRegex) }
 }

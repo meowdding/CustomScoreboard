@@ -27,5 +27,5 @@ object ColdElement : Element() {
     override val id = "COLD"
 
     private val coldRegex by RemoteStrings.resolve().regex("Cold: -?\\d+❄")
-    override val regexes = setOf(coldRegex)
+    override val regexes by repoBound { setOf(coldRegex) }
 }

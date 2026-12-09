@@ -16,7 +16,7 @@ object NewYearEvent : Event() {
     private var formattedLine: Component? = null
 
     private val newYearRegex by RemoteStrings.resolve().componentRegex("New Year Event! [\\d:]*")
-    override val regexes = setOf(newYearRegex)
+    override val regexes by repoBound { setOf(newYearRegex) }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLine = event.newComponents.find(newYearRegex::matches)

@@ -27,7 +27,7 @@ object WinterEvent : Event() {
     private val totalDamageRegex by remote.componentRegex("Your Total Damage: [\\d+,.]+.*")
     private val cubeDamageRegex by remote.componentRegex("Your Cube Damage: [\\d+,.]+")
 
-    override val regexes = setOf(startRegex, nextWaveRegex, waveRegex, magmaLeftRegex, totalDamageRegex, cubeDamageRegex)
+    override val regexes by repoBound { setOf(startRegex, nextWaveRegex, waveRegex, magmaLeftRegex, totalDamageRegex, cubeDamageRegex) }
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {

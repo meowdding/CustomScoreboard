@@ -25,7 +25,7 @@ object DarkAuctionEvent : Event() {
     private val timeLeftRegex by remote.componentRegex("Time Left: [\\w:,.\\s]+")
     val currentItemRegex by remote.componentRegex("Current Item:")
 
-    override val regexes = setOf(startingInRegex, timeLeftRegex)
+    override val regexes by repoBound { setOf(startingInRegex, timeLeftRegex) }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWith {

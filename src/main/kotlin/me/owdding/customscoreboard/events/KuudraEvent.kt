@@ -33,8 +33,7 @@ object KuudraEvent : Event() {
     private val tokensRegex by remote.componentRegex("Tokens: [\\w,]+")
     private val submergesRegex by remote.componentRegex("Submerges In: [\\w\\s?]+")
 
-    override val regexes =
-        setOf(autoCloseRegex, startingInRegex, timeElapsedRegex, instanceShutdownRegex, waveRegex, tokensRegex, submergesRegex)
+    override val regexes by repoBound { setOf(autoCloseRegex, startingInRegex, timeElapsedRegex, instanceShutdownRegex, waveRegex, tokensRegex, submergesRegex) }
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
