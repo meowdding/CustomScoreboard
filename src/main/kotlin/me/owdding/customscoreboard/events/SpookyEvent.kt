@@ -21,7 +21,7 @@ object SpookyEvent : Event() {
     override val configLine = "Spooky"
 
     private val timeRegex by RemoteStrings.resolve().regex("Spooky Festival (\\d+:)?\\d{1,2}:\\d{2}")
-    override fun getRegexes() = setOf(timeRegex)
+    override val regexes by repoBound { setOf(timeRegex) }
 
     private var formattedLines: List<Component> = emptyList()
 

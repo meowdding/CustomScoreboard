@@ -28,5 +28,5 @@ object SowdustElement : NumberTrackingElement(TextColor.DARK_GREEN) {
     override val id = "SOWDUST"
 
     private val sowdustRegex by RemoteStrings.resolve().regex("Sowdust: [\\d,.]+.*")
-    override fun getRegexes() = setOf(sowdustRegex)
+    override val regexes by repoBound { setOf(sowdustRegex) }
 }

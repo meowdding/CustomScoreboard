@@ -68,7 +68,7 @@ object UnknownLinesHandler {
         if (normalizedString in unknownStrippedLines) return
 
         val scoreboard = McClient.scoreboard.map { it.stripped }
-        val index = scoreboard.indexOf(normalizedString)
+        val index = scoreboard.indexOf(string)
 
         val surrounding: Pair<String?, String?>? = if (index == -1) null // if we cant find it, we just don't show surrounding
         else scoreboard.getOrNull(index - 1) to scoreboard.getOrNull(index + 1)
@@ -169,16 +169,16 @@ object UnknownLinesHandler {
             return
         }
         McClient.clipboard = buildString {
+            appendLine("```")
             foundUnknownLines.values
                 .groupBy { it.island }
                 .forEach { (island, lines) ->
-                    if (isNotEmpty()) appendLine()
                     appendLine("-- Island: $island --")
                     lines.forEach { line ->
                         appendLine("-".repeat(5))
                         appendLine("Line: \"${line.component.stripped}\"")
                         appendLine("Json: ${line.component.toJson(ComponentSerialization.CODEC)}")
-                        appendLine("Area: ${line.area}")
+                        appendLine("Area: ${line.area?.name}")
                         if (line.surrounding != null) {
                             appendLine("Surrounding: [")
                             appendLine("    ${line.surrounding.first?.let { "\"$it\"" }},")
@@ -187,7 +187,10 @@ object UnknownLinesHandler {
                             appendLine("]")
                         }
                     }
+                    appendLine("-".repeat(5))
+                    appendLine()
                 }
+            appendLine("```")
         }
         Text.of("Copied all unknown lines to clipboard!").sendWithPrefix()
     }

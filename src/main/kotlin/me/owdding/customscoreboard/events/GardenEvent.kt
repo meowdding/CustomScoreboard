@@ -23,10 +23,10 @@ object GardenEvent : Event() {
     private val pastingRegex by remote.componentRegex("\\s*(?:Barn )?Pasting: [\\d,.]+%?")
     private val cleanupRegex by remote.componentRegex("\\s*Cleanup: [\\d,.]*%?")
 
-    override fun getRegexes() = setOf(pastingRegex, cleanupRegex)
+    override val regexes by repoBound { setOf(pastingRegex, cleanupRegex) }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        formattedLines.replaceWithMatches(event.newComponents, getRegexes())
+        formattedLines.replaceWithMatches(event.newComponents, regexes)
     }
 
 }

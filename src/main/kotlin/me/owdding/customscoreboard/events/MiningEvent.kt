@@ -40,13 +40,15 @@ object MiningEvent : Event() {
     private val mineshaftFortunateFreezingRegex by remote.componentRegex("Event Bonus: \\+\\d+.")
     private val fossilDustRegex by remote.componentRegex("Fossil Dust: [\\d.,]+.*")
 
-    private val patterns = setOf(
-        eventRegex, eventZoneRegex, raffleUselessRegex, raffleTicketsRegex, rafflePoolRegex, donUseless,
-        donRemaining, donYourMithril, nearbyPlayers, goblinUseless, goblinRemaining, goblinYourKills, mineshaftNotStartedRegex,
-        mineshaftFortunateFreezingRegex, fossilDustRegex
-    )
+    private val patterns by repoBound {
+        setOf(
+            eventRegex, eventZoneRegex, raffleUselessRegex, raffleTicketsRegex, rafflePoolRegex, donUseless,
+            donRemaining, donYourMithril, nearbyPlayers, goblinUseless, goblinRemaining, goblinYourKills, mineshaftNotStartedRegex,
+            mineshaftFortunateFreezingRegex, fossilDustRegex
+        )
+    }
 
-    override fun getRegexes() = patterns + powderRegex
+    override val regexes by repoBound { patterns + powderRegex }
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         formattedLines.replaceWith {

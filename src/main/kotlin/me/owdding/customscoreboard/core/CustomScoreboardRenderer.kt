@@ -207,8 +207,8 @@ object CustomScoreboardRenderer : Overlay {
         currentIslandElements = CustomizationConfig.appearance.filter { it.showIsland() }
         currentIslandEvents = CustomizationConfig.events.filter { it.event.showIsland() }
         activeRegexes = buildList {
-            addAll(CustomScoreboardMod.allPossibleScoreboardElements.filter { it.showIsland() }.flatMap { it.getRegexes() })
-            addAll(ScoreboardEventEntry.entries.filter { it.event.showIsland() }.flatMap { it.event.getRegexes() })
+            addAll(CustomScoreboardMod.allPossibleScoreboardElements.filter { it.showIsland() }.flatMap { it.regexes })
+            addAll(ScoreboardEventEntry.entries.filter { it.event.showIsland() }.flatMap { it.event.regexes })
             addAll(UnknownLinesHandler.brokenLinesRegexes)
         }.map {
             when(it) {

@@ -31,22 +31,24 @@ object DungeonsEvent : Event() {
     private val f3guardianRegex by remote.componentRegex(" - (?:Healthy|Reinforced|Laser|Chaos) [\\w,.]*.")
     private val spacerRegex by remote.componentRegex("\\s*")
 
-    override fun getRegexes() = setOf(
-        m7dragonsRegex,
-        autoCloseRegex,
-        startingInRegex,
-        keyRegex,
-        timeElapsedRegex,
-        clearedRegex,
-        soloRegex,
-        teammatesRegex,
-        f3guardianRegex,
-        spacerRegex,
-    )
+    override val regexes by repoBound {
+        setOf(
+            m7dragonsRegex,
+            autoCloseRegex,
+            startingInRegex,
+            keyRegex,
+            timeElapsedRegex,
+            clearedRegex,
+            soloRegex,
+            teammatesRegex,
+            f3guardianRegex,
+            spacerRegex,
+        )
+    }
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        formattedLines.replaceWithMatches(event.newComponents, getRegexes())
+        formattedLines.replaceWithMatches(event.newComponents, regexes)
 
         // Strip leading/trailing spacers
         while (formattedLines.isNotEmpty() && formattedLines.first().string.isBlank()) {

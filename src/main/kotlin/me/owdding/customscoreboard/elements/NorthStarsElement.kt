@@ -30,5 +30,5 @@ object NorthStarsElement : NumberTrackingElement(TextColor.PINK) {
     override val id = "NORTH_STARS"
 
     private val northStarsRegex by RemoteStrings.resolve().regex("North Stars: [\\d,.]+.*")
-    override fun getRegexes() = setOf(northStarsRegex)
+    override val regexes by repoBound { setOf(northStarsRegex) }
 }

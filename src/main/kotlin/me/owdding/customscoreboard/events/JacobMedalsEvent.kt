@@ -44,5 +44,5 @@ object JacobMedalsEvent : Event() {
     override val configLine = "Jacob Medals"
 
     private val medalRegex by RemoteStrings.resolve().componentRegex(".* medals: \\d+")
-    override fun getRegexes() = setOf(medalRegex)
+    override val regexes by repoBound { setOf(medalRegex) }
 }

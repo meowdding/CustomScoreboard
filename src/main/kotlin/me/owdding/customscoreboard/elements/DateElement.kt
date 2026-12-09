@@ -37,7 +37,7 @@ object DateElement : Element() {
     override val group = ElementGroup.HEADER
 
     private val dateRegex by RemoteStrings.resolve().regex("\\s*(?:Late|Early)? ?(?:Spring|Summer|Autumn|Winter) \\d+(?:st|nd|rd|th)?.*")
-    override fun getRegexes() = setOf(dateRegex)
+    override val regexes by repoBound { setOf(dateRegex) }
 
     private val seasonColors = mapOf(
         SkyBlockSeason.EARLY_SPRING to TextColor.GREEN,

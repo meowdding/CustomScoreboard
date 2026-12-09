@@ -55,5 +55,5 @@ object AreaElement : Element() {
         formattedVisiting = null
     }
 
-    override fun getRegexes() = setOf(locationComponentRegex, gardenPlotComponentRegex, visitingComponentRegex)
+    override val regexes by repoBound { setOf(locationComponentRegex, gardenPlotComponentRegex, visitingComponentRegex) }
 }

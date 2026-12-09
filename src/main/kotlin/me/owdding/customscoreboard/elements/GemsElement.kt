@@ -19,7 +19,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 object GemsElement : NumberTrackingElement(TextColor.GREEN) {
 
     private val gemsRegex by RemoteStrings.resolve().regex("Gems: [\\d,.]+.*")
-    override fun getRegexes() = setOf(gemsRegex)
+    override val regexes by repoBound { setOf(gemsRegex) }
 
     override fun format(number: Number): String {
         return if (LinesConfig.gemsAlwaysCompact) number.shorten()

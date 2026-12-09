@@ -28,5 +28,5 @@ object KernelsElement : NumberTrackingElement(TextColor.YELLOW) {
     override val id = "KERNELS"
 
     private val kernelsRegex by RemoteStrings.resolve().regex("Kernels: [\\d,.]+.*")
-    override fun getRegexes() = setOf(kernelsRegex)
+    override val regexes by repoBound { setOf(kernelsRegex) }
 }
