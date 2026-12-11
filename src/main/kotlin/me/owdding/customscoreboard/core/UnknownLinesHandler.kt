@@ -17,6 +17,7 @@ import me.owdding.lib.extensions.removeIf
 import me.owdding.lib.utils.strings.StringGroup.Companion.resolve
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.ComponentSerialization
+import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.info.ScoreboardUpdateEvent
@@ -171,6 +172,7 @@ object UnknownLinesHandler {
         }
         McClient.clipboard = buildString {
             appendLine("```")
+            appendLine("Custom Scoreboard: v${CustomScoreboardMod.VERSION}")
             foundUnknownLines.values
                 .groupBy { it.island }
                 .forEach { (island, lines) ->
@@ -206,7 +208,8 @@ object UnknownLinesHandler {
     private fun warn(line: UnknownLine) {
         if (Config.unknownLinesWarning) {
             if (!CustomScoreboardMod.isModUpdated) {
-                Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN).sendWithPrefix()
+                Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN)
+                    .sendWithPrefix("CUSTOM_SCOREBOARD_UNKNOWN_LINE_OUTDATED")
             } else {
                 Text.of("Found unknown line: ") {
                     color = TextColor.RED
@@ -224,8 +227,7 @@ object UnknownLinesHandler {
                         url = CustomScoreboardMod.DISCORD
                         hover = Text.of("Click to join the Discord.", TextColor.BLUE)
                     }
-
-                }.sendWithPrefix()
+                }.sendWithPrefix("CUSTOM_SCOREBOARD_UNKNOWN_LINE")
             }
         }
         CustomScoreboardMod.warn("Found unknown line: $line")

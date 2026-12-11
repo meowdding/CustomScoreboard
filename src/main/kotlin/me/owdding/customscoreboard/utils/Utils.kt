@@ -63,12 +63,13 @@ object Utils {
     }
 
     val PREFIX = Text.join(
-        Text.of("[").withColor(TextColor.GRAY),
-        Text.of("CustomScoreboard").withColor(TextColor.AQUA),
-        Text.of("] ").withColor(TextColor.GRAY),
+        Text.of("[", TextColor.GRAY),
+        Text.of("CustomScoreboard", TextColor.AQUA),
+        Text.of("] ", TextColor.GRAY),
     )
 
     fun Component.sendWithPrefix() = Text.join(PREFIX, this).send()
+    fun Component.sendWithPrefix(id: String) = Text.join(PREFIX, this).send(id)
 
     @Suppress("UNCHECKED_CAST", "NOTHING_TO_INLINE")
     inline fun <T> Any?.unsafeCast(): T = this as T
@@ -92,7 +93,7 @@ object Utils {
 @AutoCollect("ScoreboardElements")
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.SOURCE)
-annotation class ScoreboardElement
+internal annotation class ScoreboardElement
 
 enum class ElementGroup {
     SEPARATOR,
