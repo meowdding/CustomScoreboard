@@ -26,7 +26,7 @@ object AreaElement : Element() {
 
     private val remote = RemoteStrings.resolve()
     private val locationComponentRegex by remote.componentRegex("\\s*[⏣ф\uE067\uE020] .+")
-    private val gardenPlotComponentRegex by remote.componentRegex("\\s*Plot -.+")
+    private val gardenPlotComponentRegex by remote.componentRegex("\\s*(?:Plot -.+|Locked)")
     private val visitingComponentRegex by remote.componentRegex("\\s*✌ \\(\\d+/\\d+\\)")
 
     private var formattedLocation: Component? = null
