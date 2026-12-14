@@ -71,6 +71,9 @@ object MayorElement : Element() {
 
         if (perksDisplay == PerkDisplay.ALL) {
             addPerks(mayor)
+            if (ministerDisplay == MinisterDisplay.COMPACT && minister != null) {
+                addPerks(minister)
+            }
         }
 
         if (minister != null && ministerDisplay == MinisterDisplay.FULL) {
