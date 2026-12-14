@@ -121,7 +121,7 @@ object MayorElement : Element() {
     private fun MayorPerk.formatName(): String {
         if (LinesConfig.showFoxyEvent && this == MayorPerks.EXTRA_EVENT) {
             val eventType = MayorPerks.foxyExtraEventType
-            if (eventType != null && eventType == FoxyExtraEventType.UNKNOWN) {
+            if (eventType != null && eventType != FoxyExtraEventType.UNKNOWN) {
                 return "Extra Event (${eventType.eventName})"
             }
         }
