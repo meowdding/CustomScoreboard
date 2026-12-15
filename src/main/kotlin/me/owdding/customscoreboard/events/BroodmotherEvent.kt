@@ -24,7 +24,7 @@ object BroodmotherEvent : Event() {
 
     private var stateString: Component? = null
 
-    private val broodmotherRegex by RemoteStrings.resolve().componentRegex(" Broodmother: (?<state>.*)")
+    private val broodmotherRegex by RemoteStrings.resolve().componentRegex(" ?Broodmother: (?<state>.*)")
     override val regexes by repoBound { setOf(broodmotherRegex) }
 
     @OnlyWidget(TabWidget.AREA)
