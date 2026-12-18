@@ -20,11 +20,14 @@ import net.minecraft.network.chat.ComponentSerialization
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
+import tech.thatgravyboat.skyblockapi.api.events.hypixel.ServerChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.info.ScoreboardUpdateEvent
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockArea
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 import tech.thatgravyboat.skyblockapi.helpers.McClient
+import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
+import tech.thatgravyboat.skyblockapi.utils.extentions.since
 import tech.thatgravyboat.skyblockapi.utils.json.Json.toJson
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
@@ -34,6 +37,8 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.onClick
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.url
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 
 @Module
 object UnknownLinesHandler {
@@ -84,12 +89,18 @@ object UnknownLinesHandler {
     val brokenLinesRegexes by RemoteStrings.resolve().regexes()
     private val currentUnknownLines = mutableMapOf<String, Component>()
     private var lastScoreboard = emptyList<Component>()
+    private var lastIslandChange = Instant.DISTANT_PAST
+
+    @Subscription
+    private fun onServerChange(event: ServerChangeEvent) {
+        lastIslandChange = currentInstant()
+    }
 
     @Subscription
     @OnlyOnSkyBlock
     private fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        if (!Config.enabled || !CustomScoreboardRenderer.shouldUseCustomLines()) return
-
+        if (!Config.enabled || !CustomScoreboardRenderer.shouldUseCustomLines() || lastIslandChange.since() <= 5.seconds) return
+        
         lastScoreboard = event.newComponents
         val patternsToExclude = CustomScoreboardRenderer.activeRegexes
         val unknownLines: MutableMap<String, Component> = event.newComponents.filter { it.stripped.isNotBlank() }.associateBy { it.stripped }
