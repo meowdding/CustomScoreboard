@@ -16,12 +16,8 @@ object QueueEvent : Event() {
 
     private val formattedLines = mutableListOf<Component>()
 
-    private val remote = RemoteStrings.resolve()
-    private val titleRegex by remote.componentRegex("Queued:.*")
-    private val tierRegex by remote.componentRegex("Tier: .*")
-    private val positionRegex by remote.componentRegex("Position: #\\d+ Since: .*")
-
-    override val regexes by repoBound { setOf(titleRegex, tierRegex, positionRegex) }
+    private val queueRegexes by RemoteStrings.resolve().componentRegexes("Queued:.*", "Tier: .*", "Position: #\\d+ Since: .*", "Waiting on party leader!")
+    override val regexes by repoBound { queueRegexes.toSet() }
 
 
     override fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
