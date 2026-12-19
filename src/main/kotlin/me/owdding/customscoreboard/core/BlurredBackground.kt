@@ -1,5 +1,6 @@
 package me.owdding.customscoreboard.core
 
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.pipeline.RenderTarget
 import com.mojang.blaze3d.pipeline.TextureTarget
 import com.mojang.blaze3d.systems.RenderSystem
@@ -8,7 +9,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.renderpearl.api.GpuFormat
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import com.mojang.renderpearl.api.pipeline.UniformType
 import com.mojang.renderpearl.api.textures.AddressMode
 import com.mojang.renderpearl.api.textures.FilterMode
@@ -19,43 +19,49 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.renderer.BindGroupLayouts
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
 import org.joml.Vector2f
 import org.joml.Vector4f
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 
-//? >= 26.3 {
+//? if >= 26.4
+import net.minecraft.client.gui.GuiPipeline
+//? if >= 26.3 {
 import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 //? }
 
 object BlurredBackground {
 
-    private val pipeline: RenderPipeline = RenderPipeline.builder()
-        .withLocation(CustomScoreboardMod.id("blurred_background"))
-        .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-        .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
-        .withBindGroupLayout(BindGroupLayouts.GLOBALS)
-        .withBindGroupLayout(BindGroupLayouts.PROJECTION)
-        .withBindGroupLayout(BindGroupLayout.builder().withUniform(RoundedTextureUniform.NAME, UniformType.UNIFORM_BUFFER).build())
-        .withVertexBinding(0, DefaultVertexFormat.POSITION)
-        .withPrimitiveTopology(PrimitiveTopology.QUADS)
-        //? >= 26.3
-        .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
-        //? < 26.3
-        //.withShaderDefine("NO_LAYOUT")
-        .withFragmentShader(CustomScoreboardMod.id("core/blurred_background"))
-        .withVertexShader(CustomScoreboardMod.id("core/blurred_background"))
-        .build()
+    private val pipeline =
+        //? if >= 26.4
+        GuiPipeline.of {
+            RenderPipeline.builder()
+                .withLocation(CustomScoreboardMod.id("blurred_background"))
+                .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                .withBindGroupLayout(BindGroupLayouts.GLOBALS)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayout.builder().withUniform(RoundedTextureUniform.NAME, UniformType.UNIFORM_BUFFER).build())
+                .withVertexBinding(0, DefaultVertexFormat.POSITION)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                //? if >= 26.3
+                .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+                //? if < 26.3
+                //.withShaderDefine("NO_LAYOUT")
+                .withFragmentShader(CustomScoreboardMod.id("core/blurred_background"))
+                .withVertexShader(CustomScoreboardMod.id("core/blurred_background"))
+                .build()
+            //? if >= 26.4
+        }
 
     @JvmStatic
     var needsCopy = false
 
-    init {
-        RenderPipelines.register(pipeline)
-    }
+    //? if < 26.4
+    //init { RenderPipelines.register(pipeline) }
 
     private var target: RenderTarget? = null
     private var _uniform: RoundedTextureUniform? = null
@@ -130,7 +136,8 @@ object BlurredBackground {
         override fun bounds(): ScreenRectangle = this.bounds
         override fun scissorArea(): ScreenRectangle? = this.scissor
 
-        override fun pipeline(): RenderPipeline = pipeline
+        //~ if >= 26.4 'RenderPipeline' -> 'GuiPipeline'
+        override fun pipeline(): GuiPipeline = pipeline
         override fun textureSetup(): TextureSetup = setup
     }
 }

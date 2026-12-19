@@ -128,7 +128,8 @@ object CustomScoreboardMod : MeowddingMod("customscoreboard"), ResourceManagerRe
     }
 
     override fun <T : Any> getCodec(type: KType): Codec<T> = CustomScoreboardCodecs.getCodec(type).unsafeCast()
-    override fun <T : Any> getCodec(clazz: Class<T>): Codec<T> = CustomScoreboardCodecs.getCodec(clazz).unsafeCast()
+    //? if < 26.4
+    //override fun <T : Any> getCodec(clazz: Class<T>): Codec<T> = CustomScoreboardCodecs.getCodec(clazz).unsafeCast()
 
     override fun onResourceManagerReload(resourceManager: ResourceManager) {
         CustomScoreboardBackground.load()

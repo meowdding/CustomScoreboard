@@ -4,13 +4,17 @@ import com.mojang.blaze3d.platform.NativeImage
 import com.mojang.blaze3d.systems.RenderSystem
 import me.owdding.customscoreboard.CustomScoreboardMod
 import me.owdding.customscoreboard.config.category.BackgroundConfig
-import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.resources.Identifier
 import java.awt.image.BufferedImage
 import java.io.InputStream
 import javax.imageio.ImageIO
 import javax.imageio.ImageReader
 import javax.imageio.metadata.IIOMetadataNode
+
+//? if >= 26.4
+import net.minecraft.client.renderer.texture.TextureResources
+//? else
+//import net.minecraft.client.renderer.texture.DynamicTexture
 
 private const val DEFAULT_FRAME_DELAY = 15L
 private const val MAX_FRAMES = 100
@@ -141,9 +145,9 @@ object CustomScoreboardAnimatedBackground {
 
     data class Frame(val sprite: Identifier, val image: NativeImage, val duration: Long) {
 
-        fun load(): DynamicTexture = DynamicTexture(
-            { "Custom Scoreboard Animated Background Frame ${sprite.path}" },
-            image,
-        )
+        //? if >= 26.4 {
+        fun load(): TextureResources = TextureResources.from2dImage({ "Custom Scoreboard Background" }, image)
+        //?} else
+        //fun load(): DynamicTexture = DynamicTexture({ "Custom Scoreboard Background" },image)
     }
 }

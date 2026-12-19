@@ -41,6 +41,7 @@ import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import tech.thatgravyboat.skyblockapi.utils.extentions.isInPast
+import tech.thatgravyboat.skyblockapi.utils.extentions.withMousePos
 import tech.thatgravyboat.skyblockapi.utils.regex.component.ComponentRegex
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.asComponent
@@ -148,7 +149,8 @@ object CustomScoreboardRenderer : Overlay {
         if (Config.hideWhenChat && McScreen.isOf<ChatScreen>()) return
         if (Config.hideWhenF3 && McClient.self.debugEntries.isOverlayVisible) return
         val display = display ?: return
-        val (mouseX, mouseY) = McClient.mouse
+        //? if < 26.4
+        //val (mouseX, mouseY) = McClient.mouse
 
         updatePosition()
         renderBackground(event)
@@ -157,9 +159,13 @@ object CustomScoreboardRenderer : Overlay {
             setPosition(currentX, currentY)
         }.visitWidgets { widget ->
             if (isAllowedScreen() && Config.actions) {
-                widget.extractRenderState(event.graphics, mouseX.toInt(), mouseY.toInt(), 0f)
+                //~ if >= 26.4 'graphics, mouseX.toInt(), mouseY.toInt(), 0f)' -> 'graphics)'
+                widget.extractRenderState(event.graphics)
             } else {
-                widget.extractRenderState(event.graphics, 0, 0, 0f)
+                //? if >= 26.4
+                event.graphics.extractWithoutMouse { widget.extractRenderState(event.graphics) }
+                //? else
+                //widget.extractRenderState(event.graphics, 0, 0, 0f)
             }
         }
     }

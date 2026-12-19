@@ -13,7 +13,8 @@ object TextUtils {
     val Component.spans: List<Pair<String, Style>>
         get() {
             val output = mutableListOf<Pair<String, Style>>()
-            this.visit(
+            //~ if >= 26.4 'visit(' -> 'visitUnbounded('
+            this.visitUnbounded(
                 { style, content ->
                     output.add(content to style)
                     Optional.empty<Unit>()
