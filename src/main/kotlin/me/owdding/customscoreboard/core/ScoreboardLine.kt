@@ -40,9 +40,10 @@ data class ScoreboardLine(
         Widgets.button { button ->
             button.setSize(layout.width, layout.height)
             button.withTexture(null)
-            button.withRenderer { graphics, ctx, ticks ->
+            button.withRenderer { graphics, ctx, partialTicks ->
                 graphics.translated(button.x, button.y) {
-                    layout.extractRenderState(graphics, ctx.mouseX, ctx.mouseY, ticks)
+                    //~ if >= 26.4 '(graphics, ctx.mouseX, ctx.mouseY, partialTicks)' -> '(graphics)'
+                    layout.extractRenderState(graphics)
                 }
             }
 

@@ -3,11 +3,18 @@ package me.owdding.customscoreboard.core
 import com.mojang.blaze3d.platform.NativeImage
 import me.owdding.customscoreboard.CustomScoreboardMod
 import me.owdding.customscoreboard.config.category.BackgroundConfig
-import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.resources.Identifier
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import java.io.File
 import kotlin.jvm.optionals.getOrNull
+
+//? if < 26.4 {
+/*import net.minecraft.client.renderer.texture.DynamicTexture
+import java.util.function.Supplier
+*///?} else {
+import net.minecraft.client.renderer.texture.ExternalTextureProvider
+import net.minecraft.client.renderer.texture.TextureResources
+//?}
 
 object CustomScoreboardBackground {
 
@@ -42,7 +49,10 @@ object CustomScoreboardBackground {
                         McClient.runNextTick {
                             CustomScoreboardMod.info("Registering ${CustomScoreboardAnimatedBackground.frames.size} animated frames for background.")
                             for (frame in CustomScoreboardAnimatedBackground.frames) {
-                                McClient.self.textureManager.register(frame.sprite, frame.load())
+                                //? if >= 26.4
+                                McClient.self.textureManager.registerProvider(frame.sprite, ExternalTextureProvider(frame.load()))
+                                //? else
+                                //McClient.self.textureManager.register(frame.sprite, frame.load())
                             }
                         }
                     } else {
@@ -53,8 +63,12 @@ object CustomScoreboardBackground {
                         val image = NativeImage.read(stream)
                         McClient.runNextTick {
                             CustomScoreboardMod.info("Registering dynamic texture for background.")
-                            val texture = DynamicTexture({ "Custom Scoreboard Background" }, image)
-                            McClient.self.textureManager.register(dynamicTexture, texture)
+                            //? if >= 26.4 {
+                            val texture = TextureResources.from2dImage({ "Custom Scoreboard Background" }, image)
+                            McClient.self.textureManager.registerProvider(dynamicTexture, ExternalTextureProvider(texture))
+                            //?} else {
+                            /*val texture = DynamicTexture({ "Custom Scoreboard Background" }, image)
+                            McClient.self.textureManager.register(dynamicTexture, texture)*///?}
                         }
                     }
                 }
