@@ -95,6 +95,9 @@ stonecutter parameters {
                     "shaders.UniformType" to "pipeline.UniformType",
                 )
             }
+            movePackage(blaze3d, "com.mojang.renderpearl.backend.api") {
+                move("systems.CommandEncoderBackend" to "CommandEncoderBackend")
+            }
 
             rename("PipelineRenderer", "PipelineSubmit", "earth.terrarium.olympus.client.pipelines.renderer")
         }
