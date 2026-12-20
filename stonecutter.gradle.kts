@@ -81,6 +81,7 @@ stonecutter parameters {
                     "pipeline.BlendFunction",
                     "pipeline.ColorTargetState",
                     "pipeline.DepthStencilState",
+                    "textures.AddressMode",
                     "textures.FilterMode",
                     "textures.GpuTexture",
                     "textures.GpuTextureView",
