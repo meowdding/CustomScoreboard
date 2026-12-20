@@ -24,7 +24,7 @@ object RiftEvent : Event() {
     private val hotdogContestRegex by remote.componentRegex("Hot Dog Contest|Eaten: \\d+/\\d+")
     private val aveikxRegex by remote.componentRegex("Time spent sitting|with Ävaeìkx: .*")
     private val cluesRegex by remote.componentRegex("Clues: \\d+/\\d+")
-    private val barryProtestRegex by remote.componentRegex("First Up|Find and talk with Barry")
+    private val barryProtestRegex by remote.componentRegex("First Up|Find and talk with Barry|Talk with Barry")
     private val protestorsHandledRegex by remote.componentRegex("Protestors handled: \\d+/\\d+")
     private val timeSlicedRegex by remote.componentRegex("TIME SLICED!")
     private val bigDamageRegex by remote.componentRegex("\\s*Big damage in: [\\w\\s]+")
