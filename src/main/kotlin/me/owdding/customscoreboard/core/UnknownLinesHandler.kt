@@ -89,17 +89,12 @@ object UnknownLinesHandler {
     val brokenLinesRegexes by RemoteStrings.resolve().regexes()
     private val currentUnknownLines = mutableMapOf<String, Component>()
     private var lastScoreboard = emptyList<Component>()
-    private var lastIslandChange = Instant.DISTANT_PAST
 
-    @Subscription
-    private fun onServerChange(event: ServerChangeEvent) {
-        lastIslandChange = currentInstant()
-    }
 
     @Subscription
     @OnlyOnSkyBlock
     private fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        if (!Config.enabled || !CustomScoreboardRenderer.shouldUseCustomLines() || lastIslandChange.since() <= 5.seconds) return
+        if (!Config.enabled || !CustomScoreboardRenderer.shouldUseCustomLines() || LocationAPI.lastServerChange.since() <= 5.seconds) return
         
         lastScoreboard = event.newComponents
         val patternsToExclude = CustomScoreboardRenderer.activeRegexes
