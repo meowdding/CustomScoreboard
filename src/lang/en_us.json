@@ -3,7 +3,22 @@
         "allowMultiline": true,
         "allowReferences": true,
         "allowTags": true,
-        "objectAsKeys": true
+        "objectAsKeys": true,
+        "@references": {
+            "placeholder": [
+                "The custom text uses an xml-like syntax, meaning you need to open and close specific elements to have them modified.",
+                "\\<bold>Hello</bold> for example makes \"Hello\" bold.",
+                "Use <gray>\\<bold>/\\<strikethrough>/\\<italic>/\\<underlined>/\\<obfuscated></gray> to modify the text.",
+                "Use <gray>\\<green></gray> etc to get the predefined vanilla colors.",
+                "Use <gray>\\<color #f38ba8></gray> for custom colors.",
+                "Use <gray>\\<gradient #color1 #color2></gray> for gradients.",
+                "You can also customize speed and directions by defining dir:[LEFT/DOWN_RIGHT/...] or speed:[number] inside the \\<gradient>.",
+                "Use <gray>\\<player name:NAME></gray> for player heads",
+                "Use <gray>\\<atlas atlas:ATLAS texture:TEXTURE></gray> for custom textures, e.g. ATLAS=minecraft:blocks, TEXTURE=blocks/stone",
+                "",
+                "There might soon be a website that helps you generating this."
+            ]
+        }
     },
     "key.category.customscoreboard.main": "Custom Scoreboard",
     "mlib.overlay.mod.customscoreboard": "Custom Scoreboard",
@@ -76,17 +91,9 @@
                         "@value": "Title Settings",
                         "desc": [
                             "How to create a custom title/footer:",
-                            "The custom text uses an xml-like syntax, meaning you need to open and close specific elements to have them modified.",
-                            "\\<bold>Hello</bold> for example makes \"Hello\" bold.",
-                            "Use \\<bold>/\\<strikethrough>/\\<italic>/\\<underlined>/\\<obfuscated> to modify the text.",
-                            "Use \\<green> etc to get the predefined vanilla colors.",
-                            "Use \\<color #f38ba8> for custom colors.",
-                            "Use \\<gradient #color1 #color2> for gradients.",
-                            "You can also customize speed and directions by defining dir:[LEFT/DOWN_RIGHT/...] or speed:[number] inside the \\<gradient>.",
-                            "Use <player name:NAME> for player heads",
-                            "Use <atlas atlas:ATLAS texture:TEXTURE> for custom textures, e.g. ATLAS=minecraft:blocks, TEXTURE=blocks/stone",
-                            "",
-                            "There will soon be a website that helps you generating this."
+                            {
+                                "@id": "placeholder"
+                            }
                         ]
                     },
                     "footer": "Footer Settings",
@@ -96,17 +103,9 @@
                         "@value": "Custom Prefixes",
                         "desc": [
                             "How to create a custom prefixes:",
-                            "The custom text uses an xml-like syntax, meaning you need to open and close specific elements to have them modified.",
-                            "\\<bold>Hello</bold> for example makes \"Hello\" bold.",
-                            "Use \\<bold>/\\<strikethrough>/\\<italic>/\\<underlined>/\\<obfuscated> to modify the text.",
-                            "Use \\<green> etc to get the predefined vanilla colors.",
-                            "Use \\<color #f38ba8> for custom colors.",
-                            "Use \\<gradient #color1 #color2> for gradients.",
-                            "You can also customize speed and directions by defining dir:[LEFT/DOWN_RIGHT/...] or speed:[number] inside the \\<gradient>.",
-                            "Use <player name:NAME> for player heads",
-                            "Use <atlas atlas:ATLAS texture:TEXTURE> for custom textures, e.g. ATLAS=minecraft:blocks, TEXTURE=blocks/stone",
-                            "",
-                            "There will soon be a website that helps you generating this."
+                            {
+                                "@id": "placeholder"
+                            }
                         ]
                     }
                 },
