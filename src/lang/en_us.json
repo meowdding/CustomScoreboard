@@ -533,10 +533,6 @@
                         "@value": "Transfer SkyHanni Settings",
                         "desc": "Click to transfer SkyHanni's CustomScoreboard settings to this mod's settings.",
                         "text": "Transfer"
-                    },
-                    "override": {
-                        "@value": "Override SkyHanni Scoreboard",
-                        "desc": "Overrides SkyHanni's scoreboard with the custom scoreboard."
                     }
                 }
             }

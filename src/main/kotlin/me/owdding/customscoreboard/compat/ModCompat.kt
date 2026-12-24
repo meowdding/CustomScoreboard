@@ -17,43 +17,12 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 @Module
 object ModCompat {
 
-    var isSkyhanniCustomScoreboardEnabled = false
-
-    @Subscription
-    private fun onProfile(event: ProfileChangeEvent) {
-        if (!isSkyhanniCustomScoreboardEnabled || !Config.enabled) return
-
-        Text.of("Both Skyhanni's Custom Scoreboard and CustomScoreboard are enabled.") {
-            color = TextColor.RED
-            append("Automatically stopped SkyHanni's Scoreboard from Rendering. ") {
-                color = TextColor.YELLOW
-            }
-            append("Disable SkyHanni's Custom Scoreboard to disable this message.") {
-                color = TextColor.RED
-            }
-        }.sendWithPrefix()
-    }
-
     @Subscription
     private fun onCommand(event: RegisterCustomScoreboardCommandEvent) {
         event.registerWithCallback("debug") {
             ComponentFactory.multiline {
                 string("Mod Compatibility Debug Info ${CustomScoreboardMod.VERSION}") {
                     color = TextColor.GOLD
-                }
-
-                string("------------") { color = TextColor.DARK_GRAY }
-                string("- Skyhanni's Custom Scoreboard Enabled: ") {
-                    color = TextColor.YELLOW
-                    append(isSkyhanniCustomScoreboardEnabled) {
-                        color = if (isSkyhanniCustomScoreboardEnabled) TextColor.GREEN else TextColor.RED
-                    }
-                }
-                string("- Override Skyhanni's Scoreboard: ") {
-                    color = TextColor.YELLOW
-                    append(ModCompatibilityConfig.overrideSkyHanniScoreboard) {
-                        color = if (ModCompatibilityConfig.overrideSkyHanniScoreboard) TextColor.GREEN else TextColor.RED
-                    }
                 }
 
                 string("------------") { color = TextColor.DARK_GRAY }

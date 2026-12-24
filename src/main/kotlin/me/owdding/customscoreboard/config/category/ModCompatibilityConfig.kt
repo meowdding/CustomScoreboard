@@ -58,8 +58,4 @@ object ModCompatibilityConfig : CategoryKt("compatibility") {
         }
     }
 
-    val overrideSkyHanniScoreboard by boolean(true) {
-        this.translation = "skyhanni.override"
-    }
-
 }
