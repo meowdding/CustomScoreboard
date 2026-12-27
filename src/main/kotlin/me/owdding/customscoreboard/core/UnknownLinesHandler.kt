@@ -212,7 +212,7 @@ object UnknownLinesHandler {
     }
 
     private fun warn(line: UnknownLine) {
-        if (Config.unknownLinesWarning) {
+        if (Config.unknownLinesWarning && LocationAPI.isOnSkyBlock) {
             if (!CustomScoreboardMod.isModUpdated) {
                 Text.of("Found unknown line, but your Mod isn't updated. Please update your mod and try again.", TextColor.GREEN)
                     .sendWithPrefix("CUSTOM_SCOREBOARD_UNKNOWN_LINE_OUTDATED")
