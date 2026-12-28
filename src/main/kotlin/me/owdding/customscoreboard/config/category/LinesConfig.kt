@@ -76,7 +76,7 @@ object LinesConfig : CategoryKt("line_modification") {
         }
     }
 
-    val forcedLocale by boolean (false) {
+    val forcedLocale by boolean(false) {
         this.translation = "forced_number_format_locale"
     }
 
@@ -211,6 +211,10 @@ object LinesConfig : CategoryKt("line_modification") {
         this.shMapper = { if (it.asBoolean) MayorElement.PerkDisplay.ALL else MayorElement.PerkDisplay.OFF }
     }
 
+    var mayorIcon by boolean(false) {
+        this.translation = "mayor_icon"
+    }
+
     val showFoxyEvent by boolean(true) {
         this.translation = "foxy_event"
     }
@@ -219,6 +223,10 @@ object LinesConfig : CategoryKt("line_modification") {
         this.translation = "mayor_minister"
         this.shPath = "display.mayor.showExtraMayor"
         this.shMapper = { if (it.asBoolean) MayorElement.MinisterDisplay.FULL else MayorElement.MinisterDisplay.OFF }
+    }
+
+    var ministerIcon by boolean(false) {
+        this.translation = "mayor_minister_icon"
     }
 
     val showJerryInMinister by boolean(true) {
@@ -235,7 +243,7 @@ object LinesConfig : CategoryKt("line_modification") {
         this.translation = "separator_between_events"
     }
 
-    val showEventPrefix by boolean (true) {
+    val showEventPrefix by boolean(true) {
         this.translation = "show_event_prefix"
     }
 

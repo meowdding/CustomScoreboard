@@ -1,9 +1,16 @@
 package me.owdding.customscoreboard.elements
 
+import com.google.common.collect.ImmutableMultimap
+import com.mojang.authlib.GameProfile
+import com.mojang.authlib.properties.Property
+import com.mojang.authlib.properties.PropertyMap
 import me.owdding.customscoreboard.config.category.LinesConfig
 import me.owdding.customscoreboard.utils.ScoreboardElement
+import me.owdding.customscoreboard.utils.TextUtils.toComponent
 import me.owdding.lib.extensions.toReadableTime
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.contents.objects.PlayerSprite
+import net.minecraft.world.item.component.ResolvableProfile
 import tech.thatgravyboat.skyblockapi.api.area.hub.ElectionAPI
 import tech.thatgravyboat.skyblockapi.api.data.FoxyExtraEventType
 import tech.thatgravyboat.skyblockapi.api.data.MayorCandidate
@@ -12,12 +19,16 @@ import tech.thatgravyboat.skyblockapi.api.data.MayorPerk
 import tech.thatgravyboat.skyblockapi.api.data.MayorPerks
 import tech.thatgravyboat.skyblockapi.api.environmental.SkyBlockInstant
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
+import tech.thatgravyboat.skyblockapi.platform.Identifiers
 import tech.thatgravyboat.skyblockapi.utils.extentions.until
 import tech.thatgravyboat.skyblockapi.utils.text.CommonText
 import tech.thatgravyboat.skyblockapi.utils.text.Text
+import tech.thatgravyboat.skyblockapi.utils.text.Text.asComponent
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
+import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.font
 import tech.thatgravyboat.skyblockapi.utils.text.TextUtils.splitToWidth
+import java.util.UUID
 import kotlin.time.Duration
 
 @ScoreboardElement
@@ -30,17 +41,12 @@ object MayorElement : Element() {
         val ministerDisplay = LinesConfig.ministerDisplay
         val minister = ElectionAPI.minister ?: if (jerryActive) ElectionAPI.currentJerryCandidate?.first else null
 
+        val mayorComponent: Component = if (!LinesConfig.mayorIcon) mayor.formatName() else candidateHeadIcon[mayor] ?: "".toComponent()
+        val ministerComponent: Component? = if (!LinesConfig.ministerIcon) minister?.formatName() else candidateHeadIcon[minister] ?: "".toComponent()
+
         val mainLine = Text.of {
-            append(mayor.formatName())
-
-            if (perksDisplay == PerkDisplay.COUNT) {
-                append(" (${mayor.activePerks.size})", TextColor.YELLOW)
-            }
-
-            if (ministerDisplay == MinisterDisplay.COMPACT && minister != null) {
-                append(", ", TextColor.GRAY)
-                append(minister.formatName())
-            }
+            this.font = Identifiers.of("customscoreboard", "mayor_icons")
+            append(mayorComponent)
 
             if (LinesConfig.showMayorTime) {
                 append(" (", TextColor.GRAY)
@@ -78,7 +84,9 @@ object MayorElement : Element() {
 
         if (minister != null && ministerDisplay == MinisterDisplay.FULL) {
             val ministerLine = Text.of {
-                append(minister.formatName())
+                this.font = Identifiers.of("customscoreboard", "mayor_icons")
+
+                append(ministerComponent!!)
                 if (jerryActive) {
                     append(" (", TextColor.GRAY)
                     append(timeUntilJerryMayor()?.toReadableTime() ?: "", TextColor.YELLOW)
@@ -102,7 +110,10 @@ object MayorElement : Element() {
         val color = candidateColor[candidate] ?: TextColor.YELLOW
         candidate.activePerks.forEach { perk ->
             val perkLine = Text.of {
+                this.font = Identifiers.of("customscoreboard", "mayor_icons")
                 append(" - ", TextColor.GRAY)
+                if (candidate == ElectionAPI.minister) append(candidateHeadIcon[candidate]!!)
+                if (candidate == ElectionAPI.minister) append(" ")
                 append(perk.formatName(), color)
             }
 
@@ -170,6 +181,41 @@ object MayorElement : Element() {
         MayorCandidates.SCORPIUS to TextColor.PINK,
         MayorCandidates.JERRY to TextColor.PINK,
         MayorCandidates.DERPY to TextColor.PINK,
+    )
+
+    private val candidateHeadIcon = mapOf(
+        MayorCandidates.AATROX to "\ue501".asComponent(),
+        MayorCandidates.COLE to "\ue502".asComponent(),
+        MayorCandidates.DIANA to "\ue503".asComponent(),
+        MayorCandidates.DIAZ to "\ue504".asComponent(),
+        MayorCandidates.FINNEGAN to "\ue505".asComponent(),
+        MayorCandidates.FOXY to "\ue506".asComponent(),
+        MayorCandidates.MARINA to "\ue507".asComponent(),
+        MayorCandidates.PAUL to "\ue508".asComponent(),
+        MayorCandidates.JERRY to "\ue509".asComponent(),
+        MayorCandidates.DERPY to "\ue510".asComponent(),
+    )
+
+    fun headComponentFromTexture(texture: String): Component { // this should maybe be moved somewhere else?
+        val builder = ImmutableMultimap.builder<String, Property>()
+        builder.put("textures", Property("textures", texture, ""))
+        val propertyMap = PropertyMap(builder.build())
+        val profile = GameProfile(UUID.nameUUIDFromBytes(texture.toByteArray()), "", propertyMap)
+        return Component.`object`(PlayerSprite(ResolvableProfile.createResolved(profile), true))
+    }
+
+    // candidates as player object components instead of custom unicode characters
+    private val candidateHeadComponent = mapOf(
+        MayorCandidates.AATROX to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzFiZGY1MDViYjhjMGYxZjMzNjVhMDMwMzJkZTE5MzE2NjNmZjcxYzU3ZTAyMjU1OGRlMzEyYjhmMWI1YzQ0NSJ9fX0="),
+        MayorCandidates.COLE to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0MjJkZTA4ODQ4OTUyZDFjYmVhZDY2YmJiYWQ2ZjA3MTkxYmRjYzk1MmYzZDEwMzZhZWIwYzIyOTM4ZjM5YiJ9fX0="),
+        MayorCandidates.DIANA to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODNjYzFjZjY3MmE0YjI1NDBiZTM0NmVhZDc5YWMyZDllZDE5ZDk1YjYwNzViZjk1YmUwYjZkMGRhNjEzNzdiZSJ9fX0="),
+        MayorCandidates.DIAZ to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWNmNDczN2NkNDQ0YjU5MDU0NTczNGE2NDA4Y2JlMjNjMTgyZjQyODNmMTY3YTNlM2MwOTUzMmNjYmVmMTdmOSJ9fX0="),
+        MayorCandidates.FINNEGAN to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTc3NDdmYmVlOWZiMzliZTM5YjAwZDNkNDgzZWIyZjg4YjRiYWU4MjQxN2FiNWNiMWIxYWE5MzBkZDdiNjY4OSJ9fX0="),
+        MayorCandidates.FOXY to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzQ4NWE3MTdmYTBmNTFkN2ZhZGM2NmE1ZDVlOTg1MzkwNWJlZjkxNGUzYjI4NDhhMmYxMjhlNjNkMmRiODcifX19"),
+        MayorCandidates.MARINA to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODA3ZmM5YmVlOGQzMzQ0ZTg0MGU0MDMxYTM3MjQ5YTRjM2M4N2ZjODBjZjE2NDMyY2M1YzIxNTNkMWY5YzUzZCJ9fX0="),
+        MayorCandidates.PAUL to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWI1OWM0M2Q4ZGJjY2ZkN2VjNmU2Mzk0YjYzMDRiNzBkNGVkMzE1YWRkMDQ5NGVlNzdjNzMzZjQxODE4YzczYSJ9fX0="),
+        MayorCandidates.JERRY to headComponentFromTexture("e3RleHR1cmVzOntTS0lOOnt1cmw6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDVmNzI5NzM2OTk2YTM4ZTE4NmZlOWZlN2Y1YTA0YjM4N2VkMDNmMzg3MWVjYzgyZmE3OGQ4YTJiZGQzMTEwOSJ9fX0="),
+        MayorCandidates.DERPY to headComponentFromTexture("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjQ1MGQxMjY5Mjg4NmM0N2IwNzhhMzhmNGQ0OTJhY2ZlNjEyMTZlMmQwMjM3YWI4MjQzMzQwOWIzMDQ2YjQ2NCJ9fX0="),
     )
 
     enum class PerkDisplay(private val display: String) {

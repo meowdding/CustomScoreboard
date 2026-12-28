@@ -1,0 +1,78 @@
+{
+    "providers": [
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/aatrox.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue501"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/cole.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue502"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/diana.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue503"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/diaz.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue504"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/finnegan.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue505"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/foxy.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue506"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/marina.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue507"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/paul.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue508"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/jerry.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue509"]
+        },
+        {
+            "type": "bitmap",
+            "file": "customscoreboard:font/mayors/derpy.png",
+            "ascent": 7,
+            "height": 8,
+            "chars": ["\ue510"]
+        },
+        {
+            "type": "reference",
+            "id": "minecraft:default"
+        }
+    ]
+}
